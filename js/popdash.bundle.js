@@ -1737,7 +1737,9 @@ function difficultyForWave(wave, bestWave) {
   const spawn = Math.max(0.28, 0.72 * Math.pow(0.972, x));
   /* No elite variants in the first twenty levels: keep that stretch close to
      the original game. New monsters and elites unlock together at 21. */
-  const elite = n <= 20 ? 0 : Math.min(0.34, (n - 20) * 0.019);
+  /* Elites start after the authored ten-level teaching stretch. The chance
+     grows smoothly so wave 11 is a warning, not a wall. */
+  const elite = n <= 10 ? 0 : Math.min(0.30, (n - 10) * 0.02);
   const bossHp = 1.60 * Math.pow(1.08, x);
   return {
     wave: n, effective: effective, offset: offset,
@@ -2380,7 +2382,7 @@ function updateEnemy(e, w, dt) {
       else strafe(e, p.x, p.y, speed * 0.7, dt, e.ai > 0.5 ? 1 : -1);
       e.attackT -= dt;
       e.summonT -= dt;
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       if (e.attackT <= 0) {
         e.attackT = rage ? 1.75 : 2.45;
         const n = rage ? 18 : 14;
@@ -2401,7 +2403,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "colossus": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       if (e.state === "move") {
         steer(e, p.x, p.y, speed, dt, 1.1);
         e.attackT -= dt;
@@ -2444,7 +2446,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "sentinel": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 290);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2463,7 +2465,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "hive": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 315);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2482,7 +2484,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "titan": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 260);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2502,7 +2504,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "phantom": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       e.blinkT -= dt;
       if (e.blinkT <= 0) {
         e.blinkT = rage ? 2.8 : 4.2;
@@ -2527,7 +2529,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "nexus": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 285);
       if (e.fireT > 0) {
         e.fireT -= dt;
@@ -2545,7 +2547,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "reaper": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       if (e.state === "move") {
         bossKeepDistance(e, p, d, speed, dt, 260);
         e.attackT -= dt;
@@ -2585,7 +2587,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "leviathan": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 320);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2607,7 +2609,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "archon": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 275);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2632,7 +2634,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "void": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       e.blinkT -= dt;
       if (e.blinkT <= 0) {
         e.blinkT = rage ? 2.6 : 3.8;
@@ -2655,7 +2657,7 @@ function updateEnemy(e, w, dt) {
       break;
     }
     case "apex": {
-      const rage = e.hp < e.maxHp * 0.5;
+      const rage = e.timedRage || e.hp < e.maxHp * 0.5;
       bossKeepDistance(e, p, d, speed, dt, 260);
       e.attackT -= dt;
       if (e.attackT <= 0) {
@@ -2773,8 +2775,11 @@ const DICT = {
     ctrlPick: "PICK",
     rule1t: "DASH = POP.",
     rule1: "Dash through a monster to pop it. Line up a crowd for a chain.",
-    rule2t: "A POP REFILLS THE DASH.",
-    rule2: "Every monster popped by a dash gives a charge back.",
+    rule2t: "POPS REFILL THE DASH.",
+    rule2: "Each pop returns charge. From level 11 a dash takes three pops; a closed shell breaks a charge.",
+    chargeBreak: "CHARGE BROKEN",
+    bossRage: "BOSS ENRAGED!",
+    bossRageSub: "The fight is taking too long — adds incoming.",
     rule3t: "YOU ARE SAFE WHILE DASHING.",
     rule3: "Fly through monsters and their shots. Standing still gets you hit.",
     rule4t: "CLEAR LEVELS. BUY ABILITIES.",
@@ -3071,8 +3076,11 @@ const DICT = {
     ctrlPick: "ВЫБРАТЬ",
     rule1t: "РЫВОК = ЛОПНУЛ.",
     rule1: "Пролети сквозь монстрика — он лопнет. Собери их в линию.",
-    rule2t: "ЛОПНУЛ — ЗАРЯД ВЕРНУЛСЯ.",
-    rule2: "Каждое лопание от рывка возвращает заряд.",
+    rule2t: "ЛОПКИ ВОЗВРАЩАЮТ РЫВОК.",
+    rule2: "Каждый поп возвращает заряд. С 11-го уровня для рывка нужно три попа, а закрытая броня разбивает заряд.",
+    chargeBreak: "ЗАРЯД РАЗБИТ",
+    bossRage: "БОСС В ЯРОСТИ!",
+    bossRageSub: "Бой затянулся — прибывает подмога.",
     rule3t: "ВО ВРЕМЯ РЫВКА ТЫ НЕУЯЗВИМ.",
     rule3: "Пролетай сквозь врагов и их снаряды. Стоишь — получаешь урон.",
     rule4t: "ПРОХОДИ УРОВНИ. КОПИ СПОСОБНОСТИ.",
@@ -8759,6 +8767,15 @@ const SHIELD_MAX_LEVEL = SHIELD_COSTS.length;
    unavoidable. Boss levels get extra landing i-frames; the grace shrinks
    as bosses get stronger. Normal levels keep the original 0.30s grace. */
 const BOSS_DASH_GRACE = { base: 0.90, step: 0.01, min: 0.32 };
+/* Levels 1-10 teach the full-refund loop. From 11 a pop returns a third of a
+   charge, so three pops are needed to keep the chain alive; the HUD already
+   visualises the partial ring. */
+const LATE_DASH_REFILL = 0.34;
+const PRESSURE_WAVE = 11;
+/* Bosses used to wait forever while the player kited. After this long they
+   enter a timed rage and call adds, so a boss fight has a clock too. */
+const BOSS_PRESSURE_TIME = 60;
+const BOSS_ADD_INTERVAL = 8;
 /* The eight pre-overhaul monsters carry levels 1-20. The geometric additions
    start at 21, so the first twenty levels keep the original bestiary. */
 const WAVE_SPAWN = [
@@ -8855,6 +8872,9 @@ class World {
     this.bossWave = false;
     this.clearDelay = 0;
     this.windUsed = 0;
+    this.bossTime = 0;
+    this.bossRage = false;
+    this.bossAddT = 0;
     this.invincible = false;
     this.pendingDraft = null;
     this.scoreFlash = 0;
@@ -9010,6 +9030,25 @@ class World {
     if (!this.boss && this.rushT > 0) {
       this.rushT -= dt;
       if (this.rushT <= 0) this.enrage();
+    }
+    if (this.boss && !this.boss.dead) {
+      this.bossTime += dt;
+      if (this.bossTime >= BOSS_PRESSURE_TIME) {
+        if (!this.bossRage) {
+          this.bossRage = true;
+          this.boss.timedRage = true;
+          this.bossAddT = 1.2;
+          this.ev.banner && this.ev.banner("custom", { main: t("bossRage"), sub: t("bossRageSub") });
+          this.ev.sfx && this.ev.sfx("boss");
+          this.ev.shake && this.ev.shake(12);
+          this.fx.ring(this.player.x, this.player.y, "#ff5c6c", 22, 300, 0.8, 6);
+        }
+        this.bossAddT -= dt;
+        if (this.bossAddT <= 0) {
+          this.bossAddT = BOSS_ADD_INTERVAL;
+          this.spawnAtEdge(this.randomType());
+        }
+      }
     }
     if (this.chain > 0) {
       this.chainTimer -= dt;
@@ -9273,6 +9312,18 @@ class World {
       this.fx.burst(e.x, e.y, "#ffffff", 5, 160);
       this.ev.sfx && this.ev.sfx("clank");
       this.ev.shake && this.ev.shake(2);
+      /* After the authored ten levels a closed shell breaks the dash and
+         eats one charge. It cannot hurt a heart, but it makes blind dash
+         spam a real risk. */
+      if (this.wave >= PRESSURE_WAVE && this.player.dashT > 0) {
+        const p = this.player;
+        p.dashT = 0;
+        p.dashCd = 0.34;
+        p.charges = Math.max(0, p.charges - 1);
+        p.chargeFrac = 0;
+        this.fx.text(p.x, p.y - 34, t("chargeBreak"), "#8fa3bd", 17, { life: 0.85, vy: -52 });
+        this.ev.shake && this.ev.shake(7);
+      }
       return;
     }
     let dmg = this.stats.dashDamage * mult;
@@ -9339,7 +9390,10 @@ class World {
     const coinGain = (boss ? 8 : e.gold ? 2 : 1) + (this.stats.coinBonus || 0);
     this.coins += coinGain;
     this.coinsEarned += coinGain;
-    if (byDash) { this.addCharge(1); this.dashPops += 1; }
+    if (byDash) {
+      this.addCharge(this.wave >= PRESSURE_WAVE ? LATE_DASH_REFILL : 1);
+      this.dashPops += 1;
+    }
     if (!boss) {
       this.pops += 1;
       if (this.pops >= this.quota && this.clearDelay <= 0) this.clearDelay = 0.85;
@@ -9886,6 +9940,9 @@ class World {
     this.quota = this.bossWave ? 1 : this.diff.quota;
     this.boss = null;
     this.bossShotCount = 0;
+    this.bossTime = 0;
+    this.bossRage = false;
+    this.bossAddT = 0;
     this.clearDelay = 0;
     this.player.shield = this.stats.shieldMax;
     this.player.shieldFlash = 0;
@@ -9949,7 +10006,7 @@ class World {
     this.state = "draft";
     this.speedBonus = this.enraged ? 0 : Math.round(100 + this.rushT * 14);
     this.score += 60 + this.wave * 25 + this.speedBonus;
-    this.heal(2);
+    this.heal(this.wave >= PRESSURE_WAVE ? 1 : 2);
     this.chain = 0;
     this.chainTimer = 0;
     this.bullets.length = 0;

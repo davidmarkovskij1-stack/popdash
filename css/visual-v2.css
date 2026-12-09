@@ -113,7 +113,7 @@
   justify-content:flex-start;gap:0;margin:8px 0 0;
   font-family:"Bungee","Rubik","Segoe UI",system-ui,sans-serif;
   font-weight:400;font-size:clamp(80px,13.2vw,178px);line-height:.84;letter-spacing:-.055em;
-  filter:drop-shadow(0 clamp(3px,.4vw,5px) 0 var(--ink)) drop-shadow(0 clamp(7px,.8vw,11px) 0 var(--ink)) drop-shadow(0 clamp(9px,1vw,13px) 0 rgba(29,43,64,.22));
+  filter:none;
 }
 #scr-title .logo span{
   text-shadow:none;
@@ -441,3 +441,53 @@
   .help-panel > .panel-foot{position:sticky;bottom:0;z-index:2;background:var(--paper);
     padding-top:8px;margin-top:6px}
 }
+
+/* The poster logo used a centred text-stroke. Half of that stroke sat inside
+   the glyph, so every letter had a dark hairline between its gradient fill
+   and the offset shadow. Paint the ink silhouette with a text shadow on the
+   base span, then lay the gradient fill over it as a generated second copy:
+   the fill covers the inside of the silhouette, leaving only the outside
+   edge. One text pass, no expensive filter stack, no line inside the glyph. */
+#scr-title .logo{
+  --logo-outline:clamp(2.5px,.32vw,4px);
+  --logo-corner:clamp(1.8px,.23vw,2.8px);
+  filter:none;
+}
+#scr-title .logo .pop{--logo-fill:linear-gradient(180deg,#fff8be 0%,#ffd23f 46%,#ffb300 100%)}
+#scr-title .logo .dash{--logo-fill:linear-gradient(180deg,#ffc1ad 0%,#ff6b74 48%,#df334f 100%)}
+#scr-title .logo span{
+  position:relative;
+  display:inline-block;
+  background:none;
+  color:transparent;
+  -webkit-text-stroke-width:0;
+  -webkit-text-stroke-color:transparent;
+  text-shadow:
+    var(--logo-outline) 0 0 var(--ink),
+    calc(var(--logo-outline) * -1) 0 0 var(--ink),
+    0 var(--logo-outline) 0 var(--ink),
+    0 calc(var(--logo-outline) * -1) 0 var(--ink),
+    var(--logo-corner) var(--logo-corner) 0 var(--ink),
+    calc(var(--logo-corner) * -1) var(--logo-corner) 0 var(--ink),
+    var(--logo-corner) calc(var(--logo-corner) * -1) 0 var(--ink),
+    calc(var(--logo-corner) * -1) calc(var(--logo-corner) * -1) 0 var(--ink),
+    0 5px 0 var(--ink),
+    0 11px 0 var(--ink),
+    0 13px 0 rgba(29,43,64,.22);
+}
+#scr-title .logo span::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;
+  top:0;
+  background:var(--logo-fill);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:none;
+  pointer-events:none;
+  white-space:nowrap;
+}
+/* Only the active screen paints. Hidden screens (especially the animated
+   title scene) used to keep animating under the arena and stealing frames. */
+.screen:not(.on){display:none}
