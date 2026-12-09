@@ -4,14 +4,16 @@
 <meta charset="utf-8" />
 <title>POPDASH — pop monsters with a dash</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<meta name="theme-color" content="#bfeaff" />
+<meta name="theme-color" content="#38bdf5" />
 <meta name="description" content="POPDASH — fast dash-only arcade. Pop monsters, refill dashes, unlock abilities and beat geometric bosses." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="POPDASH — dash and pop" />
 <meta property="og:description" content="Dash through monsters, refill charges, unlock abilities and beat bosses." />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23bfeaff'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%233d8bff' stroke='%23233042' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='39' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='27' cy='32' r='2' fill='%23233042'/%3E%3Ccircle cx='40' cy='32' r='2' fill='%23233042'/%3E%3Cpath d='M27 41q5 5 10 0' fill='none' stroke='%23233042' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/style.css?v=20261204a4" />
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+  <link rel="stylesheet" href="css/style.css?v=20261209c3" />
+<link rel="stylesheet" href="css/visual-v2.css?v=20261209c3" />
 <!-- Portal SDKs are optional and loaded by js/crazygames.js only when present. -->
 </head>
 <body>
@@ -42,7 +44,6 @@
         <div class="score-wrap"><span class="score-label" data-i18n="score">SCORE</span><div class="score" id="score">0</div></div>
         <div class="best" id="best">BEST 0</div>
         <div class="hud-actions">
-          <button class="icon-btn" id="btn-fullscreen-hud" title="fullscreen" aria-label="fullscreen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="icon-btn" id="btn-pause" title="pause" aria-label="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1.5"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.5"/></svg></button>
           <button class="icon-btn" id="btn-mute" title="sound" aria-label="toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="sound-wave" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="sound-wave" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
         </div>
@@ -70,58 +71,118 @@
     </div>
   </div>
 
-  <div id="coach" class="coach"><div class="coach-key" id="coach-key">LMB</div><div class="coach-copy"><b id="coach-title"></b><span id="coach-sub"></span></div></div>
+  <div id="coach" class="coach"><div class="coach-key" id="coach-key">LMB</div><div class="coach-copy"><b id="coach-title"></b><span id="coach-sub"></span></div><button class="coach-skip" id="coach-skip" data-i18n="skip">SKIP</button></div>
 
   <div id="screens" class="screens">
 
     <section class="screen" id="scr-title" data-screen="title">
-      <button class="corner-fs" id="btn-fullscreen" title="fullscreen" aria-label="fullscreen">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-        <span data-i18n="fullscreen">FULLSCREEN</span>
-      </button>
+      <div class="title-scene" aria-hidden="true">
+        <span class="ts-sun"></span>
+        <span class="ts-cloud ts-c1"></span>
+        <span class="ts-cloud ts-c2"></span>
+        <span class="ts-cloud ts-c3"></span>
+        <span class="ts-arena"></span>
+        <span class="ts-spark ts-s1"></span>
+        <span class="ts-spark ts-s2"></span>
+        <span class="ts-spark ts-s3"></span>
+        <span class="ts-confetti ts-k1"></span>
+        <span class="ts-confetti ts-k2"></span>
+        <span class="ts-confetti ts-k3"></span>
+        <span class="ts-confetti ts-k4"></span>
+      </div>
       <div class="title-wrap">
         <div class="title-badge" data-i18n="eyebrow">A BRIGHT LITTLE ARCADE</div>
         <h1 class="logo"><span class="pop">POP</span><span class="dash">DASH</span></h1>
         <p class="tagline" data-i18n="tagline">Dash through. Pop everything.</p>
         <p class="tagline2" data-i18n="tagline2">Dash-only arcade. Pop monsters, buy abilities, beat your record.</p>
-        <div class="mascot" aria-hidden="true">
-          <svg viewBox="0 0 340 170" class="mascot-svg">
-            <g>
-              <circle cx="86" cy="62" r="24" fill="#ff6b6b" stroke="#233042" stroke-width="5"/>
-              <circle cx="79" cy="58" r="5.5" fill="#fff"/><circle cx="93" cy="58" r="5.5" fill="#fff"/>
-              <circle cx="80" cy="59" r="2.4" fill="#233042"/><circle cx="94" cy="59" r="2.4" fill="#233042"/>
-              <path d="M78 70q8 -5 16 0" fill="none" stroke="#233042" stroke-width="3" stroke-linecap="round"/>
+        <div class="title-hero" aria-hidden="true">
+          <svg viewBox="0 0 480 360" class="title-hero-svg">
+            <defs>
+              <linearGradient id="hero-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8ec4ff"/>
+                <stop offset=".5" stop-color="#3d8bff"/>
+                <stop offset="1" stop-color="#1f5fd1"/>
+              </linearGradient>
+              <linearGradient id="hero-feet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3d8bff"/>
+                <stop offset="1" stop-color="#1f4fae"/>
+              </linearGradient>
+              <radialGradient id="orb-red" cx=".34" cy=".28" r=".78">
+                <stop offset="0" stop-color="#ff9b9b"/>
+                <stop offset=".56" stop-color="#ff5f6d"/>
+                <stop offset="1" stop-color="#d62c48"/>
+              </radialGradient>
+              <radialGradient id="orb-orange" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#ffd17b"/>
+                <stop offset=".58" stop-color="#ffa62b"/>
+                <stop offset="1" stop-color="#d96b0c"/>
+              </radialGradient>
+              <linearGradient id="orb-purple" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c7a7ff"/>
+                <stop offset=".55" stop-color="#a06bff"/>
+                <stop offset="1" stop-color="#6d3ed1"/>
+              </linearGradient>
+            </defs>
+            <g class="hero-speed" fill="none" stroke-linecap="round">
+              <path d="M8 212c46-18 92-22 138-10" stroke="#fff6c8" stroke-width="12" opacity=".95"/>
+              <path d="M0 246c46-10 86-8 126 2" stroke="#ffd23f" stroke-width="8" opacity=".9"/>
+              <path d="M34 280c36-8 70-6 102 2" stroke="#fff" stroke-width="7" opacity=".72"/>
             </g>
-            <g>
-              <circle cx="262" cy="112" r="21" fill="#ffa62b" stroke="#233042" stroke-width="5"/>
-              <circle cx="255" cy="108" r="5" fill="#fff"/><circle cx="269" cy="108" r="5" fill="#fff"/>
-              <circle cx="256" cy="109" r="2.2" fill="#233042"/><circle cx="270" cy="109" r="2.2" fill="#233042"/>
-              <path d="M254 120q8 5 16 0" fill="none" stroke="#233042" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="120" cy="224" r="54" fill="#3d8bff" opacity=".1"/>
+            <circle cx="76" cy="236" r="34" fill="#3d8bff" opacity=".07"/>
+            <ellipse cx="250" cy="332" rx="112" ry="17" fill="#1d2b40" opacity=".16"/>
+            <g transform="rotate(-8 250 210)">
+              <ellipse cx="218" cy="292" rx="27" ry="18" fill="url(#hero-feet)" stroke="#1d2b40" stroke-width="7"/>
+              <ellipse cx="282" cy="292" rx="27" ry="18" fill="url(#hero-feet)" stroke="#1d2b40" stroke-width="7"/>
+              <ellipse cx="250" cy="210" rx="91" ry="83" fill="none" stroke="#fffaf0" stroke-width="15"/>
+              <ellipse cx="250" cy="210" rx="91" ry="83" fill="url(#hero-body)" stroke="#1d2b40" stroke-width="8"/>
+              <ellipse cx="250" cy="247" rx="72" ry="35" fill="#1b4fa9" opacity=".28"/>
+              <ellipse cx="214" cy="180" rx="42" ry="24" fill="#b9dcff" opacity=".5" transform="rotate(-24 214 180)"/>
+              <circle cx="222" cy="203" r="27" fill="#fff"/>
+              <circle cx="278" cy="203" r="27" fill="#fff"/>
+              <circle cx="228" cy="206" r="12" fill="#1d2b40"/>
+              <circle cx="284" cy="206" r="12" fill="#1d2b40"/>
+              <circle cx="232" cy="202" r="4" fill="#fff"/>
+              <circle cx="288" cy="202" r="4" fill="#fff"/>
+              <path d="M230 240q20 18 40 0" fill="none" stroke="#1d2b40" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="196" cy="236" r="10" fill="#ff8fb1" opacity=".8"/>
+              <circle cx="304" cy="236" r="10" fill="#ff8fb1" opacity=".8"/>
             </g>
-            <g>
-              <circle cx="278" cy="46" r="15" fill="#4ecb71" stroke="#233042" stroke-width="4"/>
-              <circle cx="273" cy="43" r="3.6" fill="#fff"/><circle cx="283" cy="43" r="3.6" fill="#fff"/>
-              <circle cx="273.5" cy="44" r="1.6" fill="#233042"/><circle cx="283.5" cy="44" r="1.6" fill="#233042"/>
+            <g transform="translate(416 74)">
+              <path d="M0-48l12-18 8 20 22-6-8 20 20 10-20 8 8 21-22-7-8 21-12-18-12 18-8-21-22 7 8-21-20-8 20-10-8-20 22 6 8-20z" fill="#ffd23f" stroke="#1d2b40" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="29" fill="url(#orb-red)" stroke="#1d2b40" stroke-width="6"/>
+              <circle cx="-10" cy="-4" r="6" fill="#fff"/><circle cx="10" cy="-4" r="6" fill="#fff"/>
+              <circle cx="-9" cy="-3" r="2.8" fill="#1d2b40"/><circle cx="11" cy="-3" r="2.8" fill="#1d2b40"/>
+              <path d="M-8 10q8 7 16 0" fill="none" stroke="#1d2b40" stroke-width="3.6" stroke-linecap="round"/>
             </g>
-            <g>
-              <ellipse cx="172" cy="152" rx="46" ry="9" fill="#233042" opacity="0.12"/>
-              <circle cx="170" cy="98" r="44" fill="#3d8bff" stroke="#233042" stroke-width="6"/>
-              <circle cx="170" cy="90" r="30" fill="#6fb0ff" opacity="0.55"/>
-              <circle cx="155" cy="94" r="11" fill="#fff"/><circle cx="185" cy="94" r="11" fill="#fff"/>
-              <circle cx="157" cy="96" r="5" fill="#233042"/><circle cx="187" cy="96" r="5" fill="#233042"/>
-              <circle cx="159" cy="94" r="1.8" fill="#fff"/><circle cx="189" cy="94" r="1.8" fill="#fff"/>
-              <path d="M158 116q12 11 24 0" fill="none" stroke="#233042" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="143" cy="110" r="5" fill="#ff8fb1" opacity="0.75"/><circle cx="197" cy="110" r="5" fill="#ff8fb1" opacity="0.75"/>
+            <g transform="translate(68 82) rotate(-7)">
+              <circle cx="0" cy="0" r="25" fill="url(#orb-orange)" stroke="#1d2b40" stroke-width="6"/>
+              <circle cx="-8" cy="-3" r="5.5" fill="#fff"/><circle cx="8" cy="-3" r="5.5" fill="#fff"/>
+              <circle cx="-7" cy="-2" r="2.5" fill="#1d2b40"/><circle cx="9" cy="-2" r="2.5" fill="#1d2b40"/>
+              <path d="M-7 9q7 6 14 0" fill="none" stroke="#1d2b40" stroke-width="3.3" stroke-linecap="round"/>
             </g>
-            <g stroke="#ffd23f" stroke-width="5" stroke-linecap="round">
-              <path d="M64 128l6 10"/><path d="M52 112l11 4"/><path d="M274 146l8 6"/>
+            <g transform="translate(426 270) rotate(13)">
+              <rect x="-24" y="-24" width="48" height="48" rx="9" fill="url(#orb-purple)" stroke="#1d2b40" stroke-width="6"/>
+              <circle cx="-9" cy="-4" r="5.5" fill="#fff"/><circle cx="9" cy="-4" r="5.5" fill="#fff"/>
+              <circle cx="-8" cy="-3" r="2.5" fill="#1d2b40"/><circle cx="10" cy="-3" r="2.5" fill="#1d2b40"/>
+              <path d="M-7 9q7 6 14 0" fill="none" stroke="#1d2b40" stroke-width="3.3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(84 306)">
+              <circle cx="0" cy="0" r="18" fill="#3ddc84" stroke="#1d2b40" stroke-width="5"/>
+              <circle cx="-6" cy="-2" r="4" fill="#fff"/><circle cx="6" cy="-2" r="4" fill="#fff"/>
+              <circle cx="-5" cy="-1" r="1.8" fill="#1d2b40"/><circle cx="7" cy="-1" r="1.8" fill="#1d2b40"/>
+            </g>
+            <g fill="#fff8cf" stroke="#1d2b40" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M356 50l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+              <path d="M452 198l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+              <path d="M144 54l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
             </g>
           </svg>
         </div>
         <div class="menu">
           <button class="btn btn-primary hidden" id="btn-continue"><span data-i18n="continueRun">CONTINUE</span><i class="key">ENTER</i></button>
           <button class="btn btn-soft hidden" id="btn-newrun"><span data-i18n="newRun">NEW RUN</span></button>
-          <button class="btn btn-primary" id="btn-play"><span data-i18n="play">PLAY</span><i class="key">ENTER</i></button>
+          <button class="btn btn-primary" id="btn-play"><span class="play-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.4v13.2L19 12z"/></svg></span><span data-i18n="play">PLAY</span><i class="key">ENTER</i></button>
         </div>
         <div class="stats-row">
           <div class="stat"><span data-i18n="bestScore">BEST SCORE</span><b id="t-best">0</b></div>
@@ -165,7 +226,7 @@
         </div>
         <div class="ctrl-grid">
           <div class="ctrl"><div class="ctrl-keys"><kbd>LMB</kbd><kbd>TAP</kbd></div><span data-i18n="ctrlDash">DASH</span></div>
-          <div class="ctrl"><div class="ctrl-keys"><kbd>ESC</kbd></div><span data-i18n="ctrlPause">PAUSE</span></div>
+          <div class="ctrl"><div class="ctrl-keys"><kbd>P</kbd></div><span data-i18n="ctrlPause">PAUSE</span></div>
           <div class="ctrl"><div class="ctrl-keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div><span data-i18n="ctrlPick">PICK</span></div>
         </div>
         <p class="tip touch-tip" data-i18n="touchHelp">Phone: tap anywhere to dash there.</p>
@@ -184,14 +245,11 @@
         <div class="cards" id="cards"></div>
         <div id="shield-shop" class="shield-shop"></div>
         <div class="draft-msg" id="draft-msg" aria-live="polite"></div>
-        <button class="btn btn-soft draft-skip" id="btn-skip-draft"><span data-i18n="draftSkip">KEEP POPS</span><i class="key">ESC</i></button>
+        <button class="btn btn-soft draft-skip" id="btn-skip-draft"><span data-i18n="draftSkip">KEEP POPS</span><i class="key">P</i></button>
       </div>
     </section>
 
     <section class="screen" id="scr-pause" data-screen="pause">
-      <button class="corner-fs fs-icon" id="btn-fullscreen-pause" title="fullscreen" aria-label="fullscreen" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      </button>
       <div class="panel pause-panel">
         <div class="panel-head"><h2 data-i18n="paused">PAUSED</h2><button class="x" data-act="resume" aria-label="resume">×</button></div>
         <div class="pause-stats" id="pause-stats"></div>
@@ -265,11 +323,13 @@
           <div class="record" id="over-record"><span data-i18n="newRecord">NEW RECORD!</span></div>
         </div>
         <div class="over-stats" id="over-stats"></div>
-        <div class="menu">
-          <button class="btn btn-primary" id="btn-retry"><span data-i18n="again">PLAY AGAIN</span><i class="key">ENTER</i></button>
-          <button class="btn btn-soft" id="btn-menu" data-i18n="menu">MENU</button>
+        <div class="menu over-actions">
+          <button class="btn btn-soft" id="btn-retry"><span data-i18n="again">PLAY AGAIN</span><i class="key">ENTER</i></button>
+          <button class="btn btn-soft hidden" id="btn-revive-ad"><span class="revive-video" aria-hidden="true">▶</span><span data-i18n="reviveAd">WATCH AD · REVIVE</span></button>
+          <button class="btn btn-soft hidden" id="btn-revive-gem"><span class="gem" aria-hidden="true"></span><span id="revive-gem-label">REVIVE · 5</span></button>
         </div>
-        <button class="btn btn-revive hidden" id="btn-revive-ad"><span class="revive-heart" aria-hidden="true">♥</span><span data-i18n="reviveAd">Revive for ad</span></button>
+        <div class="over-menu"><button class="btn btn-ghost" id="btn-menu" data-i18n="menu">MENU</button></div>
+        <div class="over-note hidden" id="over-note" aria-live="polite"></div>
       </div>
     </section>
 
@@ -277,7 +337,7 @@
 </div>
 
 <!-- Classic bundle: works from file:// as well as from static hosting. -->
-<script src="js/popdash.bundle.js?v=20261204a4" defer></script>
+<script src="js/popdash.bundle.js?v=20261209c3" defer></script>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#bfeaff;color:#233042;font:700 16px system-ui">POPDASH needs JavaScript.</div></noscript>
 </body>
 </html>

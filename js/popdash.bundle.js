@@ -1105,26 +1105,30 @@ const PLAYER_SKINS = [
 ];
 
 const MAP_SKINS = [
-  { id: "meadow", price: 0, theme: { m: ["#fffdf4", "#fff0cf", "#ffdf9c"], patch: ["#ffcf8a", "#ffb27a"], line: "#ff9f43", vig: "rgba(255,152,52,.18)", shape: 0 } },
-  { id: "mint", price: 25, theme: { m: ["#f8fffb", "#e3f9ed", "#c8f1dc"], patch: ["#a8e8c1", "#cdf3dd"], line: "#43b97a", vig: "rgba(61,190,120,.14)", shape: 2 } },
-  { id: "sunset", price: 30, theme: { m: ["#fff8f6", "#ffe2dd", "#ffc1ba"], patch: ["#ffb0a8", "#ffd0ca"], line: "#ff7a8a", vig: "rgba(255,105,120,.16)", shape: 1 } },
-  { id: "ocean", price: 35, theme: { m: ["#f8fdff", "#e5f8ff", "#cbeefa"], patch: ["#a6dcef", "#c9edf8"], line: "#35c8e8", vig: "rgba(53,200,232,.14)", shape: 4 } },
-  { id: "twilight", price: 55, theme: { m: ["#fbf8ff", "#efe6ff", "#dfd0fa"], patch: ["#cbb8ef", "#e3d7fb"], line: "#8f7bff", vig: "rgba(143,123,255,.15)", shape: 3 } },
-  { id: "desert", price: 40, theme: { m: ["#fffdf4", "#fff3d6", "#f1e0b3"], patch: ["#e9d194", "#f5e6bd"], line: "#d7a94b", vig: "rgba(202,162,64,.15)", shape: 5 } },
-  { id: "cosmos", price: 70, theme: { m: ["#3a3f6b", "#252a4d", "#171b36"], patch: ["#6a5fa8", "#474a80"], line: "#b9a8ff", vig: "rgba(4,6,22,.42)", shape: 4, mark: 0.18, dark: true } },
-  { id: "berry", price: 45, theme: { m: ["#fff7fb", "#ffe3f1", "#ffc6de"], patch: ["#ff9ecb", "#ffc9e3"], line: "#e1509b", vig: "rgba(225,80,155,.15)", shape: 6 } },
-  { id: "forest", price: 55, theme: { m: ["#f6fff8", "#ddf6e4", "#b8ecc8"], patch: ["#8bd8a5", "#c5eed2"], line: "#2f9d5b", vig: "rgba(47,157,91,.16)", shape: 7 } },
+  { id: "meadow", price: 0, theme: { m: ["#fff2c8", "#ffdfa0", "#ffbf68"], patch: ["#ff9f4d", "#ffc67b"], line: "#e9791c", vig: "rgba(201,112,28,.30)", shape: 0 } },
+  { id: "mint", price: 25, theme: { m: ["#effcef", "#c9f2d4", "#93dfaa"], patch: ["#63cd86", "#a4e6b8"], line: "#269d5b", vig: "rgba(34,145,83,.27)", shape: 2 } },
+  { id: "sunset", price: 30, theme: { m: ["#fff0e6", "#ffd1c4", "#ff9f98"], patch: ["#ff7f7a", "#ffb4ae"], line: "#e4515e", vig: "rgba(213,64,76,.28)", shape: 1 } },
+  { id: "ocean", price: 35, theme: { m: ["#eefbff", "#c8effc", "#8ed8ef"], patch: ["#5cc4e3", "#9fe3f4"], line: "#159ec9", vig: "rgba(18,141,183,.26)", shape: 4 } },
+  { id: "twilight", price: 55, theme: { m: ["#f6f0ff", "#e0d2ff", "#c2a8ef"], patch: ["#a98ae6", "#cbb6f5"], line: "#7652d8", vig: "rgba(105,71,201,.27)", shape: 3 } },
+  { id: "desert", price: 40, theme: { m: ["#fff6d8", "#ffe6ac", "#f4c978"], patch: ["#dfb65d", "#eed390"], line: "#b98428", vig: "rgba(170,116,31,.25)", shape: 5 } },
+  { id: "cosmos", price: 70, theme: { m: ["#343a66", "#222848", "#12162c"], patch: ["#6a5fa8", "#474a80"], line: "#b9a8ff", vig: "rgba(4,6,22,.46)", shape: 4, mark: 0.18, dark: true } },
+  { id: "berry", price: 45, theme: { m: ["#fff0f7", "#ffd0e4", "#ff9fc4"], patch: ["#ff77b0", "#ffb0d1"], line: "#d13a88", vig: "rgba(198,47,123,.27)", shape: 6 } },
+  { id: "forest", price: 55, theme: { m: ["#edfff3", "#c9f2d7", "#8fdfae"], patch: ["#5fc987", "#9ae6b9"], line: "#1e8a4e", vig: "rgba(24,128,73,.27)", shape: 7 } },
   { id: "neon", price: 85, theme: { m: ["#1d2748", "#131a34", "#0a0e20"], patch: ["#39d6ff", "#ff5ce0"], line: "#3be0ff", grid: "#ff5ce0", vig: "rgba(3,6,20,.5)", shape: 8, mark: 0.16, dark: true } },
-  { id: "lagoon", price: 50, theme: { m: ["#f2fffd", "#d6f7f2", "#b6efe6"], patch: ["#8ee0d2", "#c3f4ec"], line: "#2fb3a0", vig: "rgba(47,179,160,.15)", shape: 4 } },
+  { id: "lagoon", price: 50, theme: { m: ["#edfffc", "#c9f5ef", "#90e5d9"], patch: ["#5fd0bf", "#9bebe0"], line: "#22a593", vig: "rgba(25,151,136,.26)", shape: 4 } },
   { id: "ember", price: 80, theme: { m: ["#3a2320", "#241614", "#150c0b"], patch: ["#ff7a45", "#b8412a"], line: "#ff9a5c", vig: "rgba(20,6,4,.45)", shape: 6, mark: 0.16, dark: true } }
 ];
 
+/* A paid start always lands on the normal wave immediately before a boss.
+   Starting directly on a boss with no abilities was a trap: the player paid
+   diamonds and died in seconds. The small seed pack keeps the skipped levels
+   playable without handing over a full build. */
 const START_LEVELS = [
   { level: 0, price: 0 },
-  { level: 5, price: 40 },
-  { level: 10, price: 75 },
-  { level: 15, price: 120 },
-  { level: 20, price: 200 }
+  { level: 4, price: 40, seed: { edge: 1, reach: 1, vitality: 1 } },
+  { level: 9, price: 75, seed: { edge: 2, reach: 2, flux: 1, phase: 1, vitality: 1 } },
+  { level: 14, price: 120, seed: { edge: 4, reach: 3, flux: 2, phase: 2, time: 1, vitality: 2, parry: 2, shield: 1 } },
+  { level: 19, price: 200, seed: { edge: 4, reach: 3, flux: 3, phase: 2, sharp: 1, time: 2, parry: 1, vitality: 1 } }
 ];
 
 /* Permanent run-start upgrades. Each seeds the given ability level and is
@@ -1173,7 +1177,7 @@ exports["perkById"] = perkById;
    Nothing here is required for gameplay, so a blocked SDK never breaks the
    game and never fakes an ad. */
 
-const SDK_WAIT_MS = 3000;
+const SDK_WAIT_MS = 8000;
 const AD_RETRY_MS = 180000;
 const AD_TIMEOUT_MS = 12000;
 const AD_MAX_MS = 120000;
@@ -1268,6 +1272,7 @@ class PortalBridge {
   constructor() {
     this.kind = "none";
     this.sdk = null;
+    this.locale = "";
     this.ready = false;
     this.initialized = false;
     this.platformMuted = false;
@@ -1296,15 +1301,17 @@ class PortalBridge {
     if (this.initialized) return this.ready;
     this.initialized = true;
     const q = params();
-    const forced = String(q.get("portal") || "").toLowerCase();
+    /* Debug portal overrides are a preview tool. A public build must never
+       let ?portal=none or ?cgmock=1 turn off the real SDK and its ads. */
+    const forced = isDevPreviewHost() ? String(q.get("portal") || "").toLowerCase() : "";
     const host = String(location.hostname || "").toLowerCase();
     /* A local preview has no real ad SDK, so use the mock by default there.
        Real portal hosts never match this branch. ?cgmock=0 disables the mock;
        ?cgmock=1 forces it; ?portal=... still selects a real portal. */
     const mockQuery = q.get("cgmock");
     const realPortalLoaded = !!(window.POPDASH_PORTAL || hasCrazy() || hasPoki());
-    const mock = mockQuery === "1"
-      || (mockQuery !== "0" && !forced && !realPortalLoaded && isDevPreviewHost());
+    const mock = isDevPreviewHost()
+      && (mockQuery === "1" || (mockQuery !== "0" && !forced && !realPortalLoaded));
 
     if (mock) {
       this.kind = "mock";
@@ -1345,8 +1352,28 @@ class PortalBridge {
       return false;
     }
     this.ready = true;
-    if (this.kind === "crazygames") this._readCrazySettings();
-    if (this.kind === "yandex") this._bindYandexEvents();
+    /* An adblocked player must still get a fully playable game. Hide the
+       rewarded requests up front instead of leaving a button that errors. */
+    this.hasAdblock().then((blocked) => {
+      if (blocked) this.adsBroken = true;
+    }).catch(function () { /* detection is best effort */ });
+    if (this.kind === "crazygames") {
+      this._readCrazySettings();
+      /* The portal locale is the authoritative language hint inside the
+         CrazyGames iframe; navigator.language can describe the browser, not
+         the player's chosen portal language. */
+      try {
+        const info = this.sdk && this.sdk.user && this.sdk.user.systemInfo;
+        this.locale = String((info && info.locale) || "");
+      } catch (e) { this.locale = ""; }
+    }
+    if (this.kind === "yandex") {
+      this._bindYandexEvents();
+      try {
+        const env = this.ysdk && this.ysdk.environment;
+        this.locale = String((env && env.i18n && env.i18n.lang) || "");
+      } catch (e) { this.locale = ""; }
+    }
     this._flush();
     return true;
   }
@@ -1815,6 +1842,9 @@ class Effects {
 
   ring(x, y, color, r0, r1, life, width, opts) {
     const o = opts || {};
+    /* Mass pops can emit two rings each; keep the newest and let the oldest
+       finish off-screen rather than growing without a ceiling. */
+    if (this.rings.length >= 240) this.rings.shift();
     this.rings.push({
       x, y, r: r0, r0: r0, r1: r1, life: life, max: life,
       color: color, width: width || 2,
@@ -2692,7 +2722,10 @@ const DICT = {
     adTitle: "SHORT AD BREAK",
     adSub: "The game will continue right after the ad.",
     adReviveSub: "Watch the ad to return with full hearts and dashes.",
-    reviveAd: "Revive for ad",
+    adUnavailable: "No ad available right now. Try again later.",
+    reviveAd: "WATCH AD · REVIVE",
+    reviveGem: "REVIVE · {n}",
+    skip: "SKIP",
     pause: "PAUSE",
     sound: "SOUND",
     mute: "Mute sound",
@@ -2730,9 +2763,9 @@ const DICT = {
     menu: "MENU",
     again: "PLAY AGAIN",
     newRecord: "NEW RECORD!",
-    eyebrow: "A BRIGHT LITTLE ARCADE",
+    eyebrow: "ONE MOVE. PURE ARCADE.",
     tagline: "Dash through. Pop everything.",
-    tagline2: "Dash-only arcade. Pop monsters, buy abilities, beat your record.",
+    tagline2: "Dash-only arcade. Pop monsters, stack abilities, chase the record.",
     build: "v1.0 · MOUSE & TOUCH",
     rule0: "You are the blue hero. Your only move is a dash.",
     ctrlDash: "DASH",
@@ -2922,6 +2955,7 @@ const DICT = {
     shopSpecial: "SPECIAL",
     startLevel: "LEVEL {n}",
     startLevelDesc: "Start a run at level {n}.",
+    startLevelSeedDesc: "Starts just before a boss with a small ability pack.",
     startLevel0: "LEVEL 1",
     startLevel0Desc: "Start from the beginning.",
     skin_classic_n: "Classic",
@@ -2986,7 +3020,10 @@ const DICT = {
     adTitle: "КОРОТКИЙ РЕКЛАМНЫЙ ПЕРЕРЫВ",
     adSub: "Игра продолжится сразу после рекламы.",
     adReviveSub: "Посмотри рекламу, чтобы вернуться со всеми сердцами и рывками.",
-    reviveAd: "Возродиться за рекламу",
+    adUnavailable: "Реклама сейчас недоступна. Попробуй позже.",
+    reviveAd: "РЕКЛАМА · ВОЗРОДИТЬСЯ",
+    reviveGem: "ВОЗРОДИТЬСЯ · {n}",
+    skip: "ПРОПУСТИТЬ",
     pause: "ПАУЗА",
     sound: "ЗВУК",
     mute: "Выключить звук",
@@ -3002,9 +3039,9 @@ const DICT = {
     kills: "ЛОПНУТО",
     time: "ВРЕМЯ",
     boss: "БОСС",
-    bestScore: "ЛУЧШИЙ СЧЁТ",
-    bestLevel: "ЛУЧШИЙ УРОВЕНЬ",
-    totalKills: "ВСЕГО ЛОПНУТО",
+    bestScore: "РЕКОРД",
+    bestLevel: "УРОВЕНЬ",
+    totalKills: "ЛОПНУТО",
     play: "ИГРАТЬ",
     continueRun: "ПРОДОЛЖИТЬ",
     newRun: "НОВАЯ ИГРА",
@@ -3024,9 +3061,9 @@ const DICT = {
     menu: "В МЕНЮ",
     again: "ИГРАТЬ СНОВА",
     newRecord: "НОВЫЙ РЕКОРД!",
-    eyebrow: "ЯРКАЯ МИНИ-АРКАДА",
+    eyebrow: "ОДНО ДВИЖЕНИЕ. ЧИСТАЯ АРКАДА.",
     tagline: "Рывок — и всё лопнуло!",
-    tagline2: "Только рывок. Лопай монстриков, покупай способности, бей рекорды.",
+    tagline2: "Только рывок. Лопай монстриков, собирай способности, бей рекорд.",
     build: "v1.0 · МЫШЬ И СЕНСОР",
     rule0: "Ты — синий герой. Твой единственный приём — рывок.",
     ctrlDash: "РЫВОК",
@@ -3216,6 +3253,7 @@ const DICT = {
     shopSpecial: "ОСОБЫЙ",
     startLevel: "УРОВЕНЬ {n}",
     startLevelDesc: "Начни забег с {n} уровня.",
+    startLevelSeedDesc: "Старт перед боссом с небольшим набором способностей.",
     startLevel0: "УРОВЕНЬ 1",
     startLevel0Desc: "Начать с самого начала.",
     skin_classic_n: "Классика",
@@ -3415,8 +3453,8 @@ function applyStatic(root) {
   }
 }
 
-function detectLang() {
-  const l = (navigator.language || "en").toLowerCase();
+function detectLang(locale) {
+  const l = String(locale || navigator.language || "en").toLowerCase();
   if (l.startsWith("ru") || l.startsWith("uk") || l.startsWith("be") || l.startsWith("kk")) return "ru";
   return "en";
 }
@@ -3465,7 +3503,10 @@ class Input {
     window.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (this.onAnyInput) this.onAnyInput();
-      if (e.code === "Escape" || e.code === "KeyP") {
+      /* Escape belongs to the portal player (it exits fullscreen). P is the
+         only keyboard pause key, so the game never steals that browser
+         action. */
+      if (e.code === "KeyP") {
         if (this.onPause) this.onPause();
       }
     }, { passive: true });
@@ -3571,10 +3612,16 @@ const { UI } = require("ui.js");
 const { loadProfile, saveProfile, clearProfile, parseProfile, setSaveSink, SAVE_KEY, DEFAULTS } = require("save.js");
 const { normalizeProfile, buyItem, equipItem } = require("shop.js");
 const { claimQuest: claimQuestReward, adQuestState, grantAdQuest } = require("quests.js");
-const { skinById, mapById, perkById } = require("cosmetics.js");
+const { skinById, mapById, perkById, START_LEVELS } = require("cosmetics.js");
 const { setLang, detectLang, t } = require("i18n.js");
 const { cg } = require("crazygames.js");
 const { clamp, fmt, norm, rand, TAU } = require("util.js");
+
+const REVIVE_GEM_COST = 5;
+/* A rewarded revive is a special offer, not a button on every death. Hide it
+   for three minutes after it was last presented; the gem alternative remains
+   available so the player still has a choice. */
+const REVIVE_OFFER_COOLDOWN_MS = 3 * 60 * 1000;
 
 const canvas = document.getElementById("game");
 const effects = new Effects();
@@ -3603,9 +3650,12 @@ const game = {
   overTimer: 0,
   pendingOver: null,
   adPending: false,
+  adStarted: false,
   adWasState: null,
   revivePending: false,
   reviveUsed: false,
+  reviveOfferAt: 0,
+  reviveOffered: false,
   creditedKills: 0,
   creditedTime: 0,
   creditedDashes: 0,
@@ -3686,21 +3736,40 @@ function setAdOverlay(on) {
     try { if (document.activeElement === adOverlay) adOverlay.blur(); } catch (e) { /* older browser */ }
   }
 }
-function beginAdBreak() {
+function showAdScreen() {
+  input.clear();
+  if (ui) ui.hide();
+  setAdOverlay(true);
+  cg.setGameplay(false);
+}
+/* The request can take several auctions. Block the UI immediately, but keep
+   the game's music playing until the portal actually starts the video; the
+   CrazyGames ad rules only allow muting on adStarted, not on request. */
+function beginAdPlaceholder() {
   if (game.state === "ad") return;
   game.adWasState = game.state;
   game.state = "ad";
   game.adPending = true;
+  game.adStarted = false;
   if (adSub) adSub.textContent = t(game.revivePending ? "adReviveSub" : "adSub");
-  input.clear();
-  if (ui) ui.hide();
-  setAdOverlay(true);
+  showAdScreen();
+}
+/* Called by the SDK on adStarted (and by the mock when it starts). */
+function beginAdBreak() {
+  if (game.state !== "ad") {
+    game.adWasState = game.state;
+    game.state = "ad";
+    game.adPending = true;
+    if (adSub) adSub.textContent = t(game.revivePending ? "adReviveSub" : "adSub");
+    showAdScreen();
+  }
+  game.adStarted = true;
   audio.setMuted(true);
-  cg.setGameplay(false);
 }
 function finishAdBreak() {
   setAdOverlay(false);
   audio.setMuted(game.isMuted());
+  game.adStarted = false;
   const back = game.adWasState;
   const willRevive = !!game.revivePending;
   game.adWasState = null;
@@ -3735,13 +3804,13 @@ function finishAdBreak() {
 }
 function requestAdAfterOver(stats) {
   if (game.state !== "over" || game.adPending || game.revivePending) return;
-  /* Never cover a revive offer with an automatic interstitial. */
-  if (game.canOfferRevive() || !cg.canRequestMidgame(stats)) return;
+  /* Never cover a revive offer (ad or gem) with an automatic interstitial. */
+  if (game.reviveOffered || game.canOfferRevive() || !cg.canRequestMidgame(stats)) return;
   game.adPending = true;
   /* Show our calm placeholder immediately. This covers the SDK pre-roll wait,
      so Play Again can never look clickable while an ad is being fetched. If
      the request errors or times out, finishAdBreak restores the over screen. */
-  beginAdBreak();
+  beginAdPlaceholder();
   cg.requestMidgame(stats).then(function (ok) {
     /* Even a "finished" ad can arrive without an onAdStart callback. Never
        leave the calm placeholder covering the game in that case. */
@@ -3754,7 +3823,7 @@ function requestAdAfterOver(stats) {
 let adBreakTimer = 0;
 function scheduleAdBreak(stats) {
   clearTimeout(adBreakTimer);
-  if (game.state === "over" && game.canOfferRevive()) return;
+  if (game.state === "over" && (game.reviveOffered || game.canOfferRevive())) return;
   adBreakTimer = setTimeout(function () {
     if (game.state === "over" && !game.simMode) requestAdAfterOver(stats);
   }, 1200);
@@ -3775,8 +3844,11 @@ cg.onAdEnd = finishAdBreak;
 function platformPause() {
   audio.setMuted(true);
   if (game.state === "run") {
-    game.pause();
+    input.clear();
+    game.state = "paused";
     game.platformPaused = true;
+    if (ui) ui.show("pause");
+    cg.setGameplay(false);
   }
 }
 
@@ -3784,7 +3856,11 @@ function platformResume() {
   audio.setMuted(game.isMuted());
   if (game.platformPaused) {
     game.platformPaused = false;
-    if (game.state === "paused") game.resume();
+    if (game.state === "paused") {
+      game.state = "run";
+      if (ui) ui.hide();
+      cg.setGameplay(true);
+    }
   }
 }
 
@@ -3797,6 +3873,16 @@ setSaveSink(function (raw) { cg.dataSet(SAVE_KEY, raw); });
 
 cg.init().then(function (ok) {
   if (ok) adoptPortalSave();
+  /* No explicit in-game choice yet: follow the portal locale. A saved
+     language always wins so the player's own selection is not overwritten. */
+  if (!profile.settings.lang) {
+    const portalLang = detectLang(cg.locale);
+    setLang(portalLang);
+    if (ui) {
+      ui.applyStaticAll();
+      ui.updateTitle(profile);
+    }
+  }
 });
 
 /* A fresh profile on a new device adopts the portal save instead of starting
@@ -3824,6 +3910,10 @@ function adoptPortalSave() {
    focused. Pausing keeps the run fair when the player comes back. */
 window.addEventListener("blur", function () { platformPause(); });
 window.addEventListener("focus", function () { platformResume(); });
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) platformPause();
+  else platformResume();
+});
 
 /* The console handles below can rewrite the profile, so a deployed build must
    not expose them. Only a local preview gets them; every portal and static
@@ -4054,6 +4144,7 @@ game.startRun = function () {
   game.pendingOver = null;
   game.revivePending = false;
   game.reviveUsed = false;
+  game.reviveOffered = false;
   game.runBestBefore = profile.best;
   game.creditedKills = 0;
   game.creditedTime = 0;
@@ -4065,7 +4156,12 @@ game.startRun = function () {
   document.body.classList.remove("touch-played");
   world.bestWave = Number(profile.bestWave) || 0;
   const runPerks = profile.cosmetics.perks.map(perkById).filter(Boolean);
-  world.startRun({ startLevel: profile.cosmetics.start, perks: runPerks });
+  const startEntry = START_LEVELS.find(function (s) { return s.level === Number(profile.cosmetics.start); });
+  world.startRun({
+    startLevel: profile.cosmetics.start,
+    perks: runPerks,
+    startSeed: startEntry && startEntry.seed
+  });
   renderer.cam.x = 0;
   renderer.cam.y = 0;
   renderer.cam.shake = 0;
@@ -4083,42 +4179,68 @@ game.startRun = function () {
   updateSafeArea(performance.now(), true);
 };
 
-/* One rewarded revive per run. It is offered only when the active portal can
-   actually deliver a rewarded ad, and only from the game-over button click. */
+/* One revive per run. The ad version is only presented after a cooldown, so
+   a player does not see an out-of-lives ad on every single death. */
 game.canOfferRevive = function () {
   return game.state === "over" && world.state === "over"
     && !game.reviveUsed && !game.revivePending && !game.adPending
+    && world.wave >= 3 && world.runTime >= 45
     && cg.canRequestRevive();
 };
 
+/* Presentation is throttled separately from the click handler: the button
+   must stay usable for the whole death screen, but the next death should not
+   present the ad again inside the cooldown. */
+game.canPresentRevive = function () {
+  return game.canOfferRevive()
+    && Date.now() - (game.reviveOfferAt || 0) >= REVIVE_OFFER_COOLDOWN_MS;
+};
+
+/* A gem revive is the non-ad alternative the CrazyGames rewarded-ad rules ask
+   for. It uses the permanent currency the quests already pay, never a second
+   rewarded video. */
+game.canOfferGemRevive = function () {
+  return game.state === "over" && world.state === "over"
+    && !game.reviveUsed && !game.revivePending && !game.adPending
+    && (profile.diamonds || 0) >= REVIVE_GEM_COST;
+};
+
+function reviveRun() {
+  game.revivePending = false;
+  game.reviveUsed = true;
+  game.adPending = false;
+  game.pendingOver = null;
+  game.overTimer = 0;
+  game.hitstop = 0;
+  game.slow = 0;
+  input.clear();
+  world.reviveFromAd();
+  game.state = "run";
+  if (ui) {
+    ui.resetHudCache();
+    ui.hide();
+    ui.updateTitle(profile);
+  }
+  audio.setMuted(game.isMuted());
+  audio.startMusic(1);
+  audio.setIntensity(world.wave);
+  cg.setGameplay(true);
+}
+
 game.reviveWithAd = function () {
   if (!game.canOfferRevive()) {
-    if (ui) ui.setReviveAvailable(false);
+    if (ui) ui.setReviveOptions(false, game.canOfferGemRevive());
     return false;
   }
   game.revivePending = true;
   game.adPending = true;
-  beginAdBreak();
+  beginAdPlaceholder();
   cg.requestRevive().then(function (ok) {
     if (ok) {
       /* finishAdBreak already closed the overlay and kept the over card hidden
          because revivePending was still set. */
       if (game.state === "ad") finishAdBreak();
-      game.revivePending = false;
-      game.reviveUsed = true;
-      game.adPending = false;
-      game.pendingOver = null;
-      game.overTimer = 0;
-      game.hitstop = 0;
-      game.slow = 0;
-      input.clear();
-      world.reviveFromAd();
-      game.state = "run";
-      if (ui) { ui.resetHudCache(); ui.hide(); }
-      audio.setMuted(game.isMuted());
-      audio.startMusic(1);
-      audio.setIntensity(world.wave);
-      cg.setGameplay(true);
+      reviveRun();
     } else {
       game.revivePending = false;
       game.adPending = false;
@@ -4127,14 +4249,28 @@ game.reviveWithAd = function () {
         game.state = "over";
         if (ui) ui.show("over");
       }
-      if (ui) ui.setReviveAvailable(game.canOfferRevive());
+      if (ui) {
+        ui.setReviveOptions(false, game.canOfferGemRevive());
+        ui.showOverNote(t("adUnavailable"));
+      }
       setTimeout(function () {
-        const id = game.canOfferRevive() ? "btn-revive-ad" : "btn-retry";
+        const id = game.canOfferGemRevive() ? "btn-revive-gem" : "btn-retry";
         const b = document.getElementById(id);
         if (b) { try { b.focus({ preventScroll: true }); } catch (e) { /* older browser */ } }
       }, 30);
     }
   });
+  return true;
+};
+
+game.reviveWithGems = function () {
+  if (!game.canOfferGemRevive()) {
+    if (ui) ui.setReviveOptions(game.canOfferRevive(), false);
+    return false;
+  }
+  profile.diamonds -= REVIVE_GEM_COST;
+  saveProfile(profile);
+  reviveRun();
   return true;
 };
 
@@ -4298,6 +4434,8 @@ function unlockAudio() {
 window.addEventListener("pointerdown", unlockAudio, { passive: true });
 window.addEventListener("mousedown", unlockAudio, { passive: true });
 window.addEventListener("touchstart", unlockAudio, { passive: true });
+/* iOS sometimes only restores an interrupted AudioContext from touchend. */
+window.addEventListener("touchend", unlockAudio, { passive: true });
 window.addEventListener("keydown", unlockAudio);
 window.addEventListener("click", unlockAudio);
 window.addEventListener("pageshow", unlockAudio);
@@ -4321,10 +4459,6 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-window.addEventListener("blur", () => { if (game.state === "run") pauseGame(); });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && game.state === "run") pauseGame();
-});
 
 function updateViewRadius() {
   const s = renderer.scale * renderer.cam.zoom;
@@ -4795,22 +4929,22 @@ exports["grantAdQuest"] = grantAdQuest;
 const { clamp, damp, TAU, PI, rand, withAlpha } = require("util.js");
 
 const INK = "#233042";
-const SKY1 = "#a6e3ff";
-const SKY2 = "#eafaff";
+const SKY1 = "#5ecdf8";
+const SKY2 = "#fff1cd";
 const CONFETTI = ["#ff5c6c", "#ff9f43", "#ffd23f", "#3ddc84", "#3d8bff", "#a06bff", "#ff77b2"];
 
 /* Fallback palettes. The active floor comes from the player's chosen map
    skin; it no longer changes by itself every twenty levels. */
 const ARENA_THEMES = [
-  { m: ["#fffdf4", "#fff0cf", "#ffdf9c"], patch: ["#ffcf8a", "#ffb27a"], line: "#ff9f43", vig: "rgba(255,152,52,.18)", shape: 0 },
-  { m: ["#fffaf4", "#ffe7d3", "#ffc9a6"], patch: ["#ffb894", "#ffd3b0"], line: "#ff8a65", vig: "rgba(255,122,89,.16)", shape: 1 },
-  { m: ["#f8fffb", "#e3f9ed", "#c8f1dc"], patch: ["#a8e8c1", "#cdf3dd"], line: "#43b97a", vig: "rgba(61,190,120,.14)", shape: 2 },
-  { m: ["#fbf8ff", "#efe6ff", "#dfd0fa"], patch: ["#cbb8ef", "#e3d7fb"], line: "#8f7bff", vig: "rgba(143,123,255,.15)", shape: 3 },
-  { m: ["#f8fdff", "#e5f8ff", "#cbeeFA"], patch: ["#a6dcef", "#c9edf8"], line: "#35c8e8", vig: "rgba(53,200,232,.14)", shape: 4 },
-  { m: ["#fffdf4", "#fff3d6", "#f1e0b3"], patch: ["#e9d194", "#f5e6bd"], line: "#d7a94b", vig: "rgba(202,162,64,.15)", shape: 5 },
-  { m: ["#fff7fb", "#ffe3f1", "#ffc6de"], patch: ["#ff9ecb", "#ffc9e3"], line: "#e1509b", vig: "rgba(225,80,155,.15)", shape: 6 },
-  { m: ["#f6fff8", "#ddf6e4", "#b8ecc8"], patch: ["#8bd8a5", "#c5eed2"], line: "#2f9d5b", vig: "rgba(47,157,91,.16)", shape: 7 },
-  { m: ["#1d2748", "#131a34", "#0a0e20"], patch: ["#39d6ff", "#ff5ce0"], line: "#3be0ff", grid: "#ff5ce0", vig: "rgba(3,6,20,.5)", shape: 8, mark: 0.16, dark: true }
+  { m: ["#fff1c9", "#ffdc98", "#ffbb61"], patch: ["#ff9f4e", "#ffc57e"], line: "#e9791c", vig: "rgba(201,112,28,.32)", shape: 0 },
+  { m: ["#fff5e9", "#ffdcc0", "#ffbe8c"], patch: ["#ff9b6b", "#ffc39a"], line: "#ef6f43", vig: "rgba(220,92,50,.25)", shape: 1 },
+  { m: ["#f4fff8", "#cdf3da", "#9be6b8"], patch: ["#74d99b", "#a9eec2"], line: "#2ba765", vig: "rgba(35,158,95,.24)", shape: 2 },
+  { m: ["#faf6ff", "#e4d7ff", "#c9b2f2"], patch: ["#b79be8", "#d3c0f5"], line: "#7d5ce0", vig: "rgba(112,81,214,.24)", shape: 3 },
+  { m: ["#f2fcff", "#d4f4ff", "#a9e4f7"], patch: ["#7cd5ec", "#afe8f7"], line: "#1eb8dd", vig: "rgba(21,160,199,.23)", shape: 4 },
+  { m: ["#fffbea", "#ffedbd", "#f0d287"], patch: ["#dfc073", "#efdda2"], line: "#c38f2d", vig: "rgba(183,130,35,.23)", shape: 5 },
+  { m: ["#fff4fa", "#ffd1e5", "#ffabc9"], patch: ["#ff84b8", "#ffb8d6"], line: "#d83c88", vig: "rgba(212,49,128,.24)", shape: 6 },
+  { m: ["#f2fff6", "#c9f2d8", "#91dfae"], patch: ["#66c98a", "#a0e5ba"], line: "#218c4f", vig: "rgba(25,134,76,.24)", shape: 7 },
+  { m: ["#1d2748", "#131a34", "#0a0e20"], patch: ["#39d6ff", "#ff5ce0"], line: "#3be0ff", grid: "#ff5ce0", vig: "rgba(3,6,20,.56)", shape: 8, mark: 0.16, dark: true }
 ];
 
 function poly(ctx, n, r, rot) {
@@ -5212,9 +5346,10 @@ class Renderer {
       });
     }
     this.patches = [];
-    for (let i = 0; i < 10; i++) {
-      const a = (i / 10) * TAU + 0.3;
-      this.patches.push({ x: Math.cos(a) * 405, y: Math.sin(a) * 405, r: 44, c: CONFETTI[(i * 2) % CONFETTI.length] });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * TAU + 0.3;
+      const rr2 = 330 + (i % 3) * 80;
+      this.patches.push({ x: Math.cos(a) * rr2, y: Math.sin(a) * rr2, r: 54, c: CONFETTI[(i * 2) % CONFETTI.length] });
     }
     this.flowers = [];
     for (let i = 0; i < 5; i++) {
@@ -5242,7 +5377,8 @@ class Renderer {
     this.canvas.style.height = h + "px";
     const sg = this.ctx.createLinearGradient(0, 0, 0, h);
     sg.addColorStop(0, SKY1);
-    sg.addColorStop(0.62, "#cdeeff");
+    sg.addColorStop(0.52, "#a8ecff");
+    sg.addColorStop(0.78, "#e7faff");
     sg.addColorStop(1, SKY2);
     this.skyGrad = sg;
     /* Portrait phones used to be zoomed in so far that enemies appeared
@@ -5334,11 +5470,29 @@ class Renderer {
   drawSky(ctx) {
     ctx.fillStyle = this.skyGrad;
     ctx.fillRect(0, 0, this.w, this.h);
+    const sunR = Math.min(this.w, this.h) * 0.085;
+    const sunX = this.w * 0.84;
+    const sunY = this.h * 0.12;
     ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.fillStyle = "#fff6cf";
-    circle(ctx, this.w * 0.84, this.h * 0.12, Math.min(this.w, this.h) * 0.09);
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = "#ffe06a";
+    circle(ctx, sunX, sunY, sunR);
     ctx.fill();
+    ctx.globalAlpha = 0.3;
+    ctx.strokeStyle = "#fff7d0";
+    ctx.lineWidth = 2.5;
+    circle(ctx, sunX, sunY, sunR * 1.45);
+    ctx.stroke();
+    ctx.globalAlpha = 0.16;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU;
+      ctx.beginPath();
+      ctx.moveTo(sunX + Math.cos(a) * sunR * 1.62, sunY + Math.sin(a) * sunR * 1.62);
+      ctx.lineTo(sunX + Math.cos(a) * sunR * 1.9, sunY + Math.sin(a) * sunR * 1.9);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -5485,30 +5639,83 @@ class Renderer {
   drawArena(ctx) {
     const R = this.arenaR;
     const th = this.theme || ARENA_THEMES[0];
-    this.ensureArenaGrads();
+    this.ensureArenaLayer(R, th);
+    const pad = this.arenaPad;
+    ctx.drawImage(this.arenaLayer, -R - pad, -R - pad, (R + pad) * 2, (R + pad) * 2);
+  }
+
+  /* The arena is completely static between theme changes. Building its many
+     gradients, flowers, floor flakes and border once per theme removes the
+     biggest per-frame Canvas cost on large desktop windows. */
+  ensureArenaLayer(R, th) {
+    const layerScale = Math.min(2, Math.max(1, (this.dpr || 1) * 1.2));
+    if (this.arenaLayer && this._arenaLayerTheme === th && this._arenaLayerR === R && this._arenaLayerScale === layerScale) return;
+    const pad = this.arenaPad = 100;
+    const size = (R + pad) * 2;
+    const layer = document.createElement("canvas");
+    layer.width = Math.ceil(size * layerScale);
+    layer.height = Math.ceil(size * layerScale);
+    const g = layer.getContext("2d");
+    g.setTransform(layerScale, 0, 0, layerScale, layer.width / 2, layer.height / 2);
+    this.drawArenaScene(g, R, th);
+    this.arenaLayer = layer;
+    this._arenaLayerTheme = th;
+    this._arenaLayerR = R;
+    this._arenaLayerScale = layerScale;
+  }
+
+  drawArenaScene(ctx, R, th) {
     /* Flat, layered shadow: same soft look without a per-frame shadowBlur. */
     ctx.save();
-    ctx.fillStyle = "rgba(35,48,66,.055)";
-    circle(ctx, 0, 18, R + 14);
+    ctx.fillStyle = "rgba(29,43,64,.10)";
+    circle(ctx, 0, 20, R + 14);
     ctx.fill();
-    ctx.fillStyle = "rgba(35,48,66,.10)";
-    circle(ctx, 0, 10, R + 9);
+    ctx.fillStyle = "rgba(29,43,64,.16)";
+    circle(ctx, 0, 11, R + 9);
     ctx.fill();
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#fffaf0";
     circle(ctx, 0, 0, R + 9);
     ctx.fill();
+    ctx.strokeStyle = "rgba(29,43,64,.22)";
+    ctx.lineWidth = 2.5;
+    circle(ctx, 0, 0, R + 12);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.lineWidth = 5;
+    circle(ctx, 0, 0, R + 4);
+    ctx.stroke();
     ctx.restore();
 
     ctx.save();
     circle(ctx, 0, 0, R);
     ctx.clip();
-    ctx.fillStyle = this.arenaGrad;
+    const fill = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R);
+    fill.addColorStop(0, th.m[0]);
+    fill.addColorStop(0.55, th.m[1]);
+    fill.addColorStop(1, th.m[2]);
+    ctx.fillStyle = fill;
     ctx.fillRect(-R, -R, R * 2, R * 2);
+
+    /* A wide, low-contrast sunburst gives the floor a designed centre
+       without competing with bullets: eight wedges, all in the theme ink. */
+    ctx.save();
+    ctx.globalAlpha = th.dark ? 0.12 : 0.075;
+    ctx.fillStyle = th.line;
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i / 8) * TAU + 0.18;
+      const a1 = a0 + TAU / 16;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R, a0, a1);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
     this.drawThemeMark(ctx, R, th);
 
     for (let i = 0; i < this.patches.length; i++) {
       const b = this.patches[i];
-      ctx.globalAlpha = 0.10;
+      ctx.globalAlpha = 0.17;
       ctx.fillStyle = th.patch[i % th.patch.length];
       circle(ctx, b.x, b.y, b.r);
       ctx.fill();
@@ -5533,8 +5740,6 @@ class Renderer {
     }
 
     ctx.save();
-    /* The landing pad is a soft white wash on pastel maps. On a dark map it
-       turns into an opaque grey slab, so tint it with the map accent instead. */
     ctx.globalAlpha = th.dark ? 0.13 : 0.55;
     ctx.fillStyle = th.dark ? th.line : "#ffffff";
     circle(ctx, 0, 0, 126);
@@ -5545,9 +5750,9 @@ class Renderer {
     ctx.setLineDash([16, 14]);
     circle(ctx, 0, 0, 154);
     ctx.stroke();
-    ctx.globalAlpha = 0.12;
+    ctx.globalAlpha = 0.19;
     ctx.fillStyle = th.line;
-    starPath(ctx, 46, 5, 0.46, -PI / 2);
+    starPath(ctx, 50, 5, 0.46, -PI / 2);
     ctx.fill();
     ctx.restore();
 
@@ -5561,13 +5766,21 @@ class Renderer {
     ctx.stroke();
     ctx.restore();
 
+    ctx.save();
+    ctx.globalAlpha = th.dark ? 0.22 : 0.3;
+    ctx.setLineDash([26, 18]);
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = th.line;
+    circle(ctx, 0, 0, R * 0.47);
+    ctx.stroke();
+    ctx.restore();
 
     for (let i = 0; i < this.floorBits.length; i++) {
       const b = this.floorBits[i];
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate(b.rot);
-      ctx.globalAlpha = 0.26;
+      ctx.globalAlpha = 0.34;
       ctx.fillStyle = th.patch[i % th.patch.length];
       rr(ctx, -b.r / 2, -b.r / 3, b.r, b.r * 0.66, 2.5);
       ctx.fill();
@@ -5575,10 +5788,27 @@ class Renderer {
     }
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = this.vignetteGrad;
+    /* Directional light: a warm key from the upper left and a soft shadow
+       toward the lower right give the floor a lit, tactile surface. */
+    const key = ctx.createRadialGradient(-R * 0.36, -R * 0.5, R * 0.02, -R * 0.1, -R * 0.2, R * 1.2);
+    key.addColorStop(0, th.dark ? "rgba(255,255,255,.12)" : "rgba(255,255,255,.28)");
+    key.addColorStop(0.52, "rgba(255,255,255,.055)");
+    key.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = key;
+    ctx.fillRect(-R, -R, R * 2, R * 2);
+    const shade = ctx.createLinearGradient(0, 0, R * 0.82, R * 0.9);
+    shade.addColorStop(0, "rgba(29,43,64,0)");
+    shade.addColorStop(1, th.dark ? "rgba(0,0,0,.16)" : "rgba(29,43,64,.11)");
+    ctx.fillStyle = shade;
     ctx.fillRect(-R, -R, R * 2, R * 2);
 
-    ctx.fillStyle = "rgba(35,48,66,.07)";
+    const vig = ctx.createRadialGradient(0, 0, R * 0.58, 0, 0, R);
+    vig.addColorStop(0, "rgba(255,255,255,0)");
+    vig.addColorStop(1, th.vig);
+    ctx.fillStyle = vig;
+    ctx.fillRect(-R, -R, R * 2, R * 2);
+
+    ctx.fillStyle = "rgba(35,48,66,.14)";
     ctx.beginPath();
     for (let x = -R; x <= R; x += 64) {
       for (let y = -R; y <= R; y += 64) {
@@ -5862,9 +6092,11 @@ class Renderer {
 
   drawEnemies(ctx, world) {
     const list = world.enemies;
+    const v = this.view;
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
       if (e.dead) continue;
+      if (v && (e.x < v.x0 - e.r || e.x > v.x1 + e.r || e.y < v.y0 - e.r || e.y > v.y1 + e.r)) continue;
       this.drawEnemy(ctx, e, world);
     }
   }
@@ -5878,6 +6110,7 @@ class Renderer {
     const r = e.r;
     ctx.save();
     ctx.translate(e.x, e.y + bob);
+    if (!e.boss && e.flash > 0.02) ctx.scale(1 + e.flash * 0.07, 1 - e.flash * 0.07);
     if (e.gold) {
       const gp = 1 + Math.sin(this.t * 5 + e.seed) * 0.06;
       ctx.globalAlpha = 0.5;
@@ -5890,10 +6123,14 @@ class Renderer {
       ctx.globalAlpha = 1;
     }
     if (!e.boss) {
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = 0.24;
       ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.ellipse(0, r * 0.92, r * 0.85, r * 0.28, 0, 0, TAU);
+      ctx.ellipse(0, r * 0.92, r * 0.92, r * 0.3, 0, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = 0.28;
+      ctx.fillStyle = "#fffaf0";
+      circle(ctx, 0, 0, r * 1.14);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -6403,7 +6640,7 @@ class Renderer {
     const skin = world.skin || { body: "#3d8bff", feet: "#2f6fd0", trail: "#8ec4ff", pattern: "none" };
     const shape = skin.shape || "ball";
     ctx.save();
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = 0.24;
     ctx.fillStyle = INK;
     ctx.beginPath();
     ctx.ellipse(p.x, p.y + r * 0.95, r * 0.95, r * 0.32, 0, 0, TAU);
@@ -6449,6 +6686,10 @@ class Renderer {
     if (blink) ctx.globalAlpha = 0.45;
     ctx.save();
     ctx.translate(p.x, p.y);
+    if (p.landT > 0) {
+      const k = Math.min(1, p.landT / 0.16);
+      ctx.scale(1 + k * 0.12, 1 - k * 0.16);
+    }
 
     if (world.chain >= 3 && !dashing) {
       const n = Math.min(7, 3 + Math.floor(world.chain / 3));
@@ -6517,6 +6758,26 @@ class Renderer {
       circle(ctx, 0, 0, r);
       ctx.fill();
     }
+    if (shape !== "candy") {
+      ctx.save();
+      if (dashing) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 1.22, r * 0.86, Math.atan2(dir.y, dir.x), 0, TAU);
+      } else {
+        circle(ctx, 0, 0, r);
+      }
+      ctx.clip();
+      const bodyShade = ctx.createLinearGradient(0, -r, 0, r);
+      bodyShade.addColorStop(0, "rgba(255,255,255,.2)");
+      bodyShade.addColorStop(0.52, "rgba(255,255,255,0)");
+      bodyShade.addColorStop(1, "rgba(29,43,64,.24)");
+      ctx.fillStyle = bodyShade;
+      ctx.fillRect(-r, -r, r * 2, r * 2);
+      ctx.restore();
+    }
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = "rgba(255,250,240,.92)";
+    ctx.stroke();
     ctx.lineWidth = 3.5;
     ctx.strokeStyle = INK;
     ctx.stroke();
@@ -6713,38 +6974,47 @@ class Renderer {
     const len = Math.hypot(dx, dy) || 1;
     const ux = dx / len;
     const uy = dy / len;
-    ctx.globalAlpha = 0.38;
-    ctx.strokeStyle = "#233042";
-    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = 0.42;
+    ctx.strokeStyle = "rgba(255,250,240,.95)";
+    ctx.lineWidth = 6;
     ctx.setLineDash([6, 7]);
     ctx.beginPath();
     ctx.moveTo(from.x + ux * 24, from.y + uy * 24);
     ctx.lineTo(from.x + ux * 92, from.y + uy * 92);
     ctx.stroke();
+    ctx.strokeStyle = "#1d2b40";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha = 0.9;
+    ctx.globalAlpha = 1;
     ctx.fillStyle = "#3d8bff";
+    ctx.strokeStyle = "#fffaf0";
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(from.x + ux * 108, from.y + uy * 108);
     ctx.lineTo(from.x + ux * 92 - uy * 7, from.y + uy * 92 + ux * 7);
     ctx.lineTo(from.x + ux * 92 + uy * 7, from.y + uy * 92 - ux * 7);
     ctx.closePath();
     ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "rgba(255,255,255,.35)";
-    circle(ctx, m.x, m.y, 11);
-    ctx.fill();
-    ctx.strokeStyle = "#3d8bff";
-    ctx.lineWidth = 2.5;
-    circle(ctx, m.x, m.y, 11);
     ctx.stroke();
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
+    ctx.fillStyle = "rgba(255,250,240,.82)";
+    circle(ctx, m.x, m.y, 12);
+    ctx.fill();
+    ctx.strokeStyle = "#1d2b40";
+    ctx.lineWidth = 2.2;
+    circle(ctx, m.x, m.y, 12);
+    ctx.stroke();
+    ctx.strokeStyle = "#3d8bff";
+    ctx.lineWidth = 2.2;
+    circle(ctx, m.x, m.y, 6);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,250,240,.95)";
+    ctx.lineWidth = 3.4;
     for (let k = 0; k < 4; k++) {
       const a = k * PI / 2;
       ctx.beginPath();
-      ctx.moveTo(m.x + Math.cos(a) * 14, m.y + Math.sin(a) * 14);
-      ctx.lineTo(m.x + Math.cos(a) * 19, m.y + Math.sin(a) * 19);
+      ctx.moveTo(m.x + Math.cos(a) * 15, m.y + Math.sin(a) * 15);
+      ctx.lineTo(m.x + Math.cos(a) * 20, m.y + Math.sin(a) * 20);
       ctx.stroke();
     }
     ctx.restore();
@@ -6915,14 +7185,20 @@ function saveProfile(p) {
   let raw = null;
   try {
     raw = JSON.stringify(p);
-    localStorage.setItem(KEY, raw);
   } catch (e) {
     return false;
+  }
+  let localOk = true;
+  try {
+    localStorage.setItem(KEY, raw);
+  } catch (e) {
+    /* Private mode or a full quota must not stop the portal cloud copy. */
+    localOk = false;
   }
   if (saveSink && raw) {
     try { saveSink(raw); } catch (e) { /* the portal copy is best effort */ }
   }
-  return true;
+  return localOk;
 }
 
 function clearProfile() {
@@ -6960,6 +7236,12 @@ function addUnique(list, id) {
   if (!list.includes(id)) list.push(id);
 }
 
+/* Earlier builds sold starts on waves 5/10/15/20, i.e. directly on a boss.
+   Those saves would now point at a level that is no longer in the catalog;
+   move them to the matching pre-boss wave instead of silently losing the
+   purchase. */
+const START_LEVEL_MIGRATION = { 5: 4, 10: 9, 15: 14, 20: 19 };
+
 function normalizeProfile(profile) {
   profile.diamonds = Math.max(0, Math.floor(Number(profile.diamonds) || 0));
   profile.progress = profile.progress && typeof profile.progress === "object" ? profile.progress : {};
@@ -6969,7 +7251,11 @@ function normalizeProfile(profile) {
 
   c.skins = Array.isArray(c.skins) ? c.skins.filter(function (id) { return PLAYER_SKINS.some(function (s) { return s.id === id; }); }) : [];
   c.maps = Array.isArray(c.maps) ? c.maps.filter(function (id) { return MAP_SKINS.some(function (m) { return m.id === id; }); }) : [];
-  c.starts = Array.isArray(c.starts) ? c.starts.map(Number).filter(function (n) { return Number.isFinite(n); }) : [];
+  c.starts = Array.isArray(c.starts) ? c.starts.map(function (n) {
+    const value = Number(n);
+    return START_LEVEL_MIGRATION[value] || value;
+  }).filter(function (n) { return Number.isFinite(n); }) : [];
+  c.start = START_LEVEL_MIGRATION[Number(c.start)] || Number(c.start) || 0;
   c.perks = Array.isArray(c.perks) ? c.perks.filter(function (id) { return !!perkById(id); }) : [];
   c.skins = Array.from(new Set(c.skins));
   c.maps = Array.from(new Set(c.maps));
@@ -7053,7 +7339,9 @@ const { PLAYER_SKINS, MAP_SKINS, START_LEVELS, PERKS } = require("cosmetics.js")
 const { ownsItem, equippedItem } = require("shop.js");
 
 const $ = function (id) { return document.getElementById(id); };
-const DRAFT_LOCK_MS = 1500;
+/* No artificial input delay on the draft. CrazyGames explicitly asks that
+   buttons not be delayed; the clear-delay before the screen opens is enough
+   protection against a stray click from the previous level. */
 
 function bossKey(type) {
   return "boss" + String(type || "warden").charAt(0).toUpperCase() + String(type || "warden").slice(1);
@@ -7229,10 +7517,12 @@ class UI {
     this.questToastTimer = 0;
     this.adBusy = false;
     this.adTimer = 0;
+    this.lastScorePulse = 0;
     /* Hybrid laptops have a touchscreen but a mouse: show keyboard hints
        until the player actually touches the canvas. */
     this.touch = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
       || (navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia("(hover: none)").matches);
+    this.reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     this.refs = {
       hud: $("hud"),
       lives: $("lives"),
@@ -7263,6 +7553,7 @@ class UI {
       coachKey: $("coach-key"),
       coachTitle: $("coach-title"),
       coachSub: $("coach-sub"),
+      coachSkip: $("coach-skip"),
       screens: Array.prototype.slice.call(document.querySelectorAll(".screen")),
       tBest: $("t-best"),
       tWave: $("t-wave"),
@@ -7284,7 +7575,10 @@ class UI {
       overRecord: $("over-record"),
       overStats: $("over-stats"),
       overTag: $("over-tag"),
+      overNote: $("over-note"),
       reviveAd: $("btn-revive-ad"),
+      reviveGem: $("btn-revive-gem"),
+      reviveGemLabel: $("revive-gem-label"),
       pauseStats: $("pause-stats"),
       draftWave: $("draft-wave"),
       draftCoins: $("draft-coins"),
@@ -7296,9 +7590,6 @@ class UI {
   }
 
   bind() {
-    const syncFs = () => this.updateFullscreenButton();
-    document.addEventListener("fullscreenchange", syncFs);
-    document.addEventListener("webkitfullscreenchange", syncFs);
     const click = (id, fn) => {
       const el = $(id);
       if (el) el.addEventListener("click", (e) => { e.preventDefault(); fn(e); });
@@ -7312,13 +7603,21 @@ class UI {
     click("btn-quests-shop", () => this.game.openShop("quests"));
     click("btn-settings", () => this.game.openSettings("title"));
     click("btn-lang", () => this.game.toggleLang());
-    click("btn-fullscreen", () => this.toggleFullscreen());
-    click("btn-fullscreen-hud", () => this.toggleFullscreen());
-    click("btn-fullscreen-pause", () => this.toggleFullscreen());
     click("btn-retry", () => this.game.startRun());
     click("btn-revive-ad", () => this.game.reviveWithAd());
+    click("btn-revive-gem", () => this.game.reviveWithGems());
     click("btn-menu", () => this.game.toTitle());
     click("btn-mute", () => this.game.toggleMute());
+    if (this.refs.coachSkip) {
+      this.refs.coachSkip.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.game.profile.seenTutorial = true;
+        saveProfile(this.game.profile);
+        this.coachStep = 3;
+        this.hideCoach();
+        this.game.sfx("ui");
+      });
+    }
     click("btn-pause", () => {
       if (this.game.state === "run") this.game.pause();
       else if (this.game.state === "paused") this.game.resume();
@@ -7463,39 +7762,6 @@ class UI {
     if (music) music.addEventListener("input", () => this.game.setSetting("music", Number(music.value)));
   }
 
-  toggleFullscreen() {
-    this.game.sfx("ui");
-    const doc = document;
-    const el = doc.documentElement;
-    const current = doc.fullscreenElement || doc.webkitFullscreenElement;
-    try {
-      if (!current) {
-        const req = el.requestFullscreen || el.webkitRequestFullscreen;
-        if (req) {
-          const p = req.call(el);
-          if (p && p.catch) p.catch(() => { /* denied by the browser */ });
-        }
-      } else {
-        const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
-        if (exit) exit.call(doc);
-      }
-    } catch (e) { /* unsupported browser */ }
-    this.updateFullscreenButton();
-    /* Some embedded browsers do not emit fullscreenchange; re-read shortly
-       after the request so the corner icon reflects the real state. */
-    setTimeout(() => this.updateFullscreenButton(), 160);
-  }
-
-  updateFullscreenButton() {
-    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    const btns = document.querySelectorAll("#btn-fullscreen-hud, #btn-fullscreen, #btn-fullscreen-pause");
-    for (let i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
-      btns[i].setAttribute("aria-label", t("fullscreen"));
-      btns[i].title = t("fullscreen");
-    }
-  }
-
   disarmReset() {
     if (!this.resetArmed) return;
     this.resetArmed = false;
@@ -7545,7 +7811,6 @@ class UI {
   applyStaticAll() {
     applyStatic();
     this.updateMuteButton();
-    this.updateFullscreenButton();
     this.refreshLangButtons();
   }
 
@@ -7792,7 +8057,16 @@ class UI {
 
     const score = Math.round(world.score);
     if (this.hudCache.score !== score) {
-      this.refs.score.textContent = fmt(score);
+      const el = this.refs.score;
+      el.textContent = fmt(score);
+      const now = performance.now();
+      if (this.hudCache.score !== undefined && !this.reduceMotion && el.animate && now - this.lastScorePulse > 90) {
+        this.lastScorePulse = now;
+        el.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
+          { duration: 180, easing: "cubic-bezier(.2,.9,.2,1)" }
+        );
+      }
       this.hudCache.score = score;
     }
     if (this.hudCache.coins !== world.coins) {
@@ -7884,12 +8158,11 @@ class UI {
   }
 
   startDraftLock() {
-    this.draftLocked = true;
-    if (this.draftLockTimer) clearTimeout(this.draftLockTimer);
-    this.draftLockTimer = setTimeout(() => {
+    this.draftLocked = false;
+    if (this.draftLockTimer) {
+      clearTimeout(this.draftLockTimer);
       this.draftLockTimer = 0;
-      if (this.current === "draft") this.draftLocked = false;
-    }, DRAFT_LOCK_MS);
+    }
   }
 
   openDraft(options, wave) {
@@ -8000,12 +8273,23 @@ class UI {
       '<div><span>' + t("kills") + '</span><b>' + fmt(w.kills) + '</b></div>';
   }
 
-  setReviveAvailable(on) {
-    if (this.refs.reviveAd) this.refs.reviveAd.classList.toggle("hidden", !on);
+  setReviveOptions(adOn, gemOn) {
+    if (this.refs.reviveAd) this.refs.reviveAd.classList.toggle("hidden", !adOn);
+    if (this.refs.reviveGem) this.refs.reviveGem.classList.toggle("hidden", !gemOn);
+    if (this.refs.reviveGemLabel) {
+      this.refs.reviveGemLabel.textContent = t("reviveGem", { n: 5 });
+    }
+  }
+
+  showOverNote(text) {
+    if (!this.refs.overNote) return;
+    this.refs.overNote.textContent = text || "";
+    this.refs.overNote.classList.toggle("hidden", !text);
   }
 
   showGameOver(stats, profile, record) {
     this.hideCoach();
+    this.showOverNote("");
     this.refs.overTag.textContent = t("runEnded");
     this.refs.overScore.textContent = fmt(stats.score);
     this.refs.overRecord.classList.toggle("on", !!record);
@@ -8014,7 +8298,14 @@ class UI {
       '<div><span>' + t("kills") + '</span><b>' + fmt(stats.kills) + '</b></div>' +
       '<div><span>' + t("bestChain") + '</span><b>' + fmt(stats.maxChain) + '</b></div>' +
       '<div><span>' + t("time") + '</span><b>' + fmtTime(stats.time) + '</b></div>';
-    this.setReviveAvailable(this.game.canOfferRevive());
+    const adOn = this.game.canPresentRevive();
+    const gemOn = this.game.canOfferGemRevive();
+    /* Record the presentation, not the click: the cooldown must also apply
+       when the player simply chooses to play again. Suppress the automatic
+       midgame ad on this over screen when any revive choice was offered. */
+    if (adOn) this.game.reviveOfferAt = Date.now();
+    this.game.reviveOffered = !!(adOn || gemOn);
+    this.setReviveOptions(adOn, gemOn);
     this.updateTitle(profile);
     this.show("over");
   }
@@ -8186,7 +8477,7 @@ class UI {
       const owned = ownsItem(profile, "starts", it.level);
       const active = Number(profile.cosmetics.start) === it.level;
       const name = it.level === 0 ? t("startLevel0") : t("startLevel", { n: it.level });
-      const desc = it.level === 0 ? t("startLevel0Desc") : t("startLevelDesc", { n: it.level });
+      const desc = it.level === 0 ? t("startLevel0Desc") : (it.seed ? t("startLevelSeedDesc", { n: it.level }) : t("startLevelDesc", { n: it.level }));
       return '<article class="shop-card ' + (active ? "active" : "") + '">' +
         '<div class="start-preview"><span>' + (it.level || 1) + '</span></div>' +
         '<div class="shop-card-copy"><b>' + name + '</b><p>' + desc + '</p></div>' +
@@ -8443,6 +8734,9 @@ const ARENA_R = 640;
    above that on purpose, so this is only a safety ceiling for a long fight
    where a player never clears the adds. */
 const MAX_ENEMIES = 60;
+/* Fire zones are short-lived, but a long dash chain can still create more
+   than the renderer needs to keep. The oldest zone is dropped first. */
+const MAX_ZONES = 160;
 
 const BASE = {
   dashDamage: 52,
@@ -8451,6 +8745,7 @@ const BASE = {
   maxCharges: 3,
   recharge: 1.05,
   moveSpeed: 0,
+  maxHp: 4,
   chainWindow: 3.6,
   parryRadius: 32
 };
@@ -8518,7 +8813,7 @@ class World {
       shield: 0, shieldFlash: 0, dashCd: 0,
       dashT: 0, dashDir: { x: 0, y: -1 },
       invuln: 0, facing: { x: 0, y: -1 },
-      ghostT: 0, trailT: 0, hurtT: 0
+      ghostT: 0, trailT: 0, hurtT: 0, landT: 0
     };
   }
 
@@ -8578,6 +8873,7 @@ class World {
       dashDist: BASE.dashDist * (1 + 0.22 * (l.reach || 0)),
       dashTime: BASE.dashTime,
       maxCharges: BASE.maxCharges + (l.phase || 0),
+      maxHp: BASE.maxHp + Math.min(2, l.vitality || 0),
       recharge: BASE.recharge / (1 + 0.22 * (l.flux || 0)),
       moveSpeed: BASE.moveSpeed,
       chargeBack: 0.11 * (l.swift || 0),
@@ -8605,6 +8901,8 @@ class World {
       vampire: !!l.vampire
     };
     this.stats = s;
+    this.player.maxHp = s.maxHp;
+    if (this.player.hp > s.maxHp) this.player.hp = s.maxHp;
     if (this.player.charges > s.maxCharges) this.player.charges = s.maxCharges;
   }
 
@@ -8623,7 +8921,20 @@ class World {
       this.levels[perk.upgrade] = Math.max(this.levels[perk.upgrade] || 0, level);
       this.excludedUpgrades[perk.upgrade] = true;
     }
+    /* Paid starts land one wave before a boss; a small pack of already-paid
+       ability levels keeps the skipped part from being a diamond trap. These
+       are not excluded from the draft, so the player can still improve them. */
+    const seed = opts.startSeed && typeof opts.startSeed === "object" ? opts.startSeed : null;
+    if (seed) {
+      for (const id in seed) {
+        const level = Math.max(0, Math.floor(Number(seed[id]) || 0));
+        if (level) this.levels[id] = Math.max(this.levels[id] || 0, level);
+      }
+    }
     this.recalc();
+    /* A seeded vitality perk raises max HP; start the run at that full value
+       instead of leaving the extra hearts empty until the first heal. */
+    this.player.hp = this.player.maxHp;
     this.player.charges = this.stats.maxCharges;
     this.player.invuln = 2.4;
     const start = Math.max(1, Math.min(20, Number(opts.startLevel) || 1));
@@ -8692,6 +9003,7 @@ class World {
     const s = this.stats;
 
     if (p.invuln > 0) p.invuln -= dt;
+    if (p.landT > 0) p.landT -= dt;
     if (p.hurtT > 0) p.hurtT -= dt;
     if (p.shieldFlash > 0) p.shieldFlash -= dt;
     if (p.dashCd > 0) p.dashCd -= dt;
@@ -8753,6 +9065,8 @@ class World {
         }
         p.invuln = Math.max(p.invuln, landingInvuln);
         p.dashCd = 0.08;
+        p.landT = 0.16;
+        this.fx.ring(p.x, p.y, this.skin && this.skin.trail ? this.skin.trail : "#c9d4ff", 4, 30, 0.22, 2);
         if (this.dashPops >= 3) this.multiPop(this.dashPops);
         if (this.dashScoreSkipped > 0) {
           this.fx.text(p.x, p.y + 8, "+" + this.dashScoreSkipped, "#ffd23f", 18, { life: 0.85, vy: -54 });
@@ -8944,6 +9258,13 @@ class World {
     this.parryBullets();
   }
 
+  /* Guard auras and brute/jugg armor protect against every damage source,
+     not only the dash hit. Without this, fire, bursts and ricochet silently
+     bypassed the two defensive enemy archetypes. */
+  damageMul(e) {
+    return Math.max(0.35, 1 - (e.aura || 0)) * Math.max(0.45, 1 - (e.armor || 0));
+  }
+
   hitEnemy(e, mult) {
     const p = this.player;
     if (e.dead) return;
@@ -8955,8 +9276,7 @@ class World {
       return;
     }
     let dmg = this.stats.dashDamage * mult;
-    dmg *= Math.max(0.35, 1 - (e.aura || 0));
-    dmg *= Math.max(0.45, 1 - (e.armor || 0));
+    dmg *= this.damageMul(e);
     if (e.type === "lancer" && e.state === "charge") dmg *= 5;
     /* Finish Off: 10% chance to finish a wounded normal monster on a dash hit.
        Bosses are immune, and the roll only applies below 70% HP. */
@@ -9038,7 +9358,7 @@ class World {
         const m = makeEnemy("mini", e.x + Math.cos(a) * 18, e.y + Math.sin(a) * 18, this.wave, this.diff);
         m.vx = Math.cos(a) * 120;
         m.vy = Math.sin(a) * 120;
-        this.enemies.push(m);
+        if (this.enemies.length < MAX_ENEMIES) this.enemies.push(m);
       }
     }
     if (this.stats.siphon) {
@@ -9090,7 +9410,7 @@ class World {
         if (d2 < bd) { bd = d2; best = e; }
       }
       if (!best) return;
-      const dmg = this.stats.dashDamage * mult * Math.pow(0.82, hop);
+      const dmg = this.stats.dashDamage * mult * Math.pow(0.82, hop) * this.damageMul(best);
       best.hp -= dmg;
       best.flash = 1;
       this.fx.ring(best.x, best.y, "#a06bff", best.r * 0.3, best.r + 16, 0.28, 3);
@@ -9111,7 +9431,7 @@ class World {
       if (e.dead) continue;
       const rr = radius + e.r;
       if (dist2(x, y, e.x, e.y) < rr * rr) {
-        e.hp -= dmg;
+        e.hp -= dmg * this.damageMul(e);
         e.flash = 1;
         const n = norm(e.x - x, e.y - y);
         e.vx += n.x * 160;
@@ -9135,7 +9455,7 @@ class World {
       const o = this.enemies[i];
       if (o === e || o.dead) continue;
       if (dist2(o.x, o.y, e.x, e.y) < (100 + o.r) * (100 + o.r)) {
-        o.hp -= 26;
+        o.hp -= 26 * this.damageMul(o);
         o.flash = 1;
         if (o.hp <= 0) this.killEnemy(o, false);
       }
@@ -9146,9 +9466,10 @@ class World {
     const p = this.player;
     if (this.state !== "run" || this.invincible) return;
     if (p.invuln > 0 || p.dashT > 0) return;
-    /* Shield: the first protective charge eats one hit. It is unlocked after
-       level ten and refilled at the start of every later level. */
-    if (this.wave >= SHIELD_UNLOCK_WAVE && p.shield > 0) {
+    /* Shield: the first protective charge eats one hit. It opens in the
+       level-ten shop, but does not protect until level eleven; a paid perk
+       therefore cannot skip the authored first ten levels. */
+    if (this.wave > SHIELD_UNLOCK_WAVE && p.shield > 0) {
       p.shield -= 1;
       p.shieldFlash = 0.75;
       p.invuln = 1.25;
@@ -9378,6 +9699,7 @@ class World {
   }
 
   addZone(x, y) {
+    if (this.zones.length >= MAX_ZONES) this.zones.shift();
     this.zones.push({
       x, y, r: 17 + 7 * this.stats.afterburn,
       life: 0.85, max: 0.85,
@@ -9400,7 +9722,7 @@ class World {
         if (e.dead) continue;
         const rr = z.r + e.r * 0.8;
         if (dist2(z.x, z.y, e.x, e.y) < rr * rr) {
-          e.hp -= z.dps * dt;
+          e.hp -= z.dps * dt * this.damageMul(e);
           e.flash = Math.max(e.flash, 0.35);
           if (e.hp <= 0) this.killEnemy(e, false);
         }
@@ -9692,7 +10014,8 @@ class World {
     if (up.id === "phase") {
       this.player.charges = Math.min(this.stats.maxCharges, this.player.charges + 1);
     }
-    if (up.id === "wind") this.windUsed = Math.max(0, this.windUsed - 1);
+    /* Buying another Second Chance adds one slot; it must not erase a save
+       that was already spent earlier in the run. */
     this.ev.sfx && this.ev.sfx("pick");
     this.fx.ring(this.player.x, this.player.y, up.color, 8, 120, 0.6, 3);
   }

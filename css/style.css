@@ -17,13 +17,20 @@
 }
 /* ============ POPDASH — bright toy arcade ============ */
 :root{
-  --sky:#bfeaff; --sky2:#eaf9ff; --paper:#fffdf7; --ink:#233042; --muted:#5a7186;
+  --sky:#bfeaff; --sky2:#eaf9ff; --paper:#fffdf7; --ink:#233042; --muted:#4e657b;
   --blue:#3d8bff; --blue-d:#1f63d6; --coral:#ff5c6c; --orange:#ff9f43;
   --yellow:#ffd23f; --green:#3ddc84; --purple:#a06bff; --pink:#ff77b2;
   --line:#e2edf6; --card:#ffffff;
   --font:"Rubik","Segoe UI","Trebuchet MS",system-ui,-apple-system,sans-serif;
   --display:"Rubik","Segoe UI Black","Arial Black","Segoe UI",system-ui,sans-serif;
   --radius:20px;
+  /* The CrazyGames SDK sets these on the iframe page. env() is the fallback
+     outside the app; inside an iframe env() is 0 on Android and unreliable
+     on iOS, so the SDK variable must win. */
+  --safe-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));
+  --safe-right:var(--safe-area-inset-right,env(safe-area-inset-right,0px));
+  --safe-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --safe-left:var(--safe-area-inset-left,env(safe-area-inset-left,0px));
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -43,9 +50,9 @@ button{font-family:inherit}
 .hud.on{opacity:1}
 .hud-top{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:10px;align-items:start;
   width:100%;flex:none;
-  padding:calc(10px + env(safe-area-inset-top,0px)) clamp(10px,2vw,22px) 0}
-.hud-card{background:rgba(255,255,255,.88);border:2px solid rgba(35,48,66,.12);border-radius:16px;
-  box-shadow:0 5px 0 rgba(35,48,66,.09);padding:7px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  padding:calc(10px + var(--safe-top)) calc(clamp(10px,2vw,22px) + var(--safe-right)) 0 calc(clamp(10px,2vw,22px) + var(--safe-left))}
+.hud-card{background:rgba(255,255,255,.94);border:2px solid rgba(35,48,66,.12);border-radius:16px;
+  box-shadow:0 5px 0 rgba(35,48,66,.09);padding:7px 11px}
 @media (pointer:coarse){.hud-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.94)}}
 .hud-left-group{display:flex;flex-direction:row;align-items:flex-start;gap:8px;justify-self:start}
 /* Stack the left cards on every narrow HUD as well: below 820px the row form
@@ -108,7 +115,7 @@ button{font-family:inherit}
 .pop-coin{display:inline-block;width:15px;height:15px;flex:none;vertical-align:-3px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17.4' r='13' fill='%23a85f00'/%3E%3Ccircle cx='16' cy='15' r='13' fill='%23ffd34d' stroke='%23233042' stroke-width='2'/%3E%3Cpath d='M16 5.4l2.65 6.02 6.55.72-4.9 4.5 1.35 6.45L16 19.9l-5.65 3.19 1.35-6.45-4.9-4.5 6.55-.72z' fill='%23fff7d6' stroke='%23a86400' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='10.3' cy='8.8' r='2.05' fill='%23fff' opacity='.72'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   filter:drop-shadow(0 1px 0 rgba(90,55,0,.3))}
-.icon-btn{position:relative;pointer-events:auto;width:36px;height:36px;border-radius:12px;border:2px solid rgba(35,48,66,.14);
+.icon-btn{position:relative;pointer-events:auto;width:40px;height:40px;border-radius:13px;border:2px solid rgba(35,48,66,.14);
   display:grid;place-items:center;padding:0;
   background:linear-gradient(180deg,#fff,#f1f7fd);color:var(--ink);line-height:1;cursor:pointer;
   box-shadow:0 3px 0 rgba(35,48,66,.12),inset 0 1px 0 #fff;transition:transform .1s,box-shadow .1s,background .15s}
@@ -116,11 +123,11 @@ button{font-family:inherit}
 .icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(35,48,66,.12)}
 .icon-btn.muted{color:#93a7b9;background:#eef3f8}
 .icon-btn.muted::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
+.icon-btn::before{content:"";position:absolute;inset:-2px;border-radius:15px}
 .icon-btn svg{display:block;width:18px;height:18px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #btn-pause svg rect{fill:currentColor;stroke:none}
 #btn-mute svg path:first-child{fill:currentColor;stroke:none}
 .icon-btn[aria-pressed="true"]{background:#fff1bd;border-color:rgba(35,48,66,.3)}
-#btn-fullscreen-hud{background:linear-gradient(180deg,#eef7ff,#dceeff);border-color:rgba(61,139,255,.34);color:#285da8}
 
 /* In normal flow under the HUD row: the top row grows with the language,
    the heart count and the phone width, so a fixed offset always collided
@@ -134,7 +141,7 @@ button{font-family:inherit}
 .boss-track{height:10px;border-radius:6px;background:#ffe6e9;overflow:hidden;margin-top:4px}
 .boss-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#ff8a97,#ff5c6c);transition:width .15s linear}
 
-.combo{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);
+.combo{position:absolute;left:50%;bottom:calc(16px + var(--safe-bottom));transform:translate(-50%,10px);
   display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);border:2px solid rgba(35,48,66,.12);
   border-radius:18px;padding:7px 13px;box-shadow:0 5px 0 rgba(35,48,66,.09);opacity:0;transition:opacity .18s,transform .18s}
 .combo.on{opacity:1;transform:translate(-50%,0)}
@@ -152,7 +159,7 @@ button{font-family:inherit}
   -webkit-text-stroke:3px #233042;text-shadow:0 5px 0 #233042,0 12px 26px rgba(35,48,66,.22)}
 .banner-sub{display:inline-block;margin-top:10px;background:#fff;border:2px solid #233042;border-radius:999px;padding:4px 13px;
   font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--ink);box-shadow:0 3px 0 #233042}
-.coach{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);
+.coach{position:absolute;left:50%;bottom:calc(88px + var(--safe-bottom));transform:translate(-50%,12px);
   display:flex;align-items:center;gap:11px;background:#fff;border:3px solid #233042;border-radius:18px;padding:9px 14px 9px 9px;
   box-shadow:0 6px 0 #233042;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:6;max-width:92vw}
 .coach.on{opacity:1;transform:translate(-50%,0)}
@@ -161,22 +168,18 @@ button{font-family:inherit}
 .coach-copy{display:flex;flex-direction:column;line-height:1.15;text-align:left}
 .coach-copy b{font-family:var(--display);font-size:17px;letter-spacing:.01em}
 .coach-copy span{font-size:11px;color:#5b7288;font-weight:700;margin-top:2px}
+.coach-skip{pointer-events:auto;flex:none;border:0;background:transparent;color:#4d647b;font:900 9px/1 var(--font);
+  letter-spacing:.12em;padding:8px 6px;border-radius:8px;cursor:pointer;text-transform:uppercase}
+.coach-skip:hover{background:rgba(35,48,66,.07);color:var(--ink)}
 
 /* ---------------- screens ---------------- */
 .screens{position:absolute;inset:0;pointer-events:none;z-index:10}
-.screen{position:absolute;inset:0;display:flex;align-items:safe center;justify-content:safe center;padding:clamp(12px,3vw,32px);
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:calc(clamp(12px,3vw,32px) + var(--safe-top)) calc(clamp(12px,3vw,32px) + var(--safe-right)) calc(clamp(12px,3vw,32px) + var(--safe-bottom)) calc(clamp(12px,3vw,32px) + var(--safe-left));
+  visibility:hidden;
   opacity:0;pointer-events:none;transition:opacity .24s ease;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-.screen.on{opacity:1;pointer-events:auto}
+.screen.on{opacity:1;pointer-events:auto;visibility:visible}
 .screen.on .title-wrap,.screen.on .panel,.screen.on .over-wrap,.screen.on .draft-wrap{animation:rise .34s cubic-bezier(.2,.9,.2,1) both}
-/* Corner fullscreen control: overlay it instead of letting it steal width from
-   the centered menu, which clipped the logo on narrow phones. */
-.corner-fs{position:absolute;top:12px;left:12px;z-index:5;width:30px;height:30px;display:grid;place-items:center;
-  padding:0;border-radius:9px;border:2px solid rgba(35,48,66,.16);background:rgba(255,255,255,.78);
-  color:#4d647b;cursor:pointer;box-shadow:0 2px 0 rgba(35,48,66,.07)}
-.corner-fs span{display:none}
-.corner-fs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.corner-fs:active{transform:translateY(1px)}
-.corner-fs:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 
 /* Menu, help, settings, quests and shop share one calm sky so opening a
@@ -208,6 +211,7 @@ button{font-family:inherit}
 
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font);
   font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:13px 24px;border-radius:15px;
+  min-height:44px;touch-action:manipulation;
   border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);
   transition:transform .12s ease,box-shadow .12s ease,background .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
@@ -277,7 +281,7 @@ button{font-family:inherit}
   box-shadow:0 10px 0 rgba(35,48,66,.16),0 30px 60px rgba(35,48,66,.2)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .panel-head h2{margin:0;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em}
-.x{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;line-height:1;
+.x{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;line-height:1;touch-action:manipulation;
   cursor:pointer;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
 .x:active{transform:translateY(2px);box-shadow:none}
 .rule-hero{margin:0 0 13px;background:#eaf7ff;border:2px solid #d5ecfb;border-radius:14px;padding:11px 13px;
@@ -519,9 +523,23 @@ input[type=range]{width:138px;accent-color:var(--blue)}
 .over-stats div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 4px}
 .over-stats span{display:block;font-size:7.5px;letter-spacing:.1em;font-weight:900;color:var(--muted);text-transform:uppercase}
 .over-stats b{display:block;font-family:var(--display);font-size:16px;margin-top:2px;font-variant-numeric:tabular-nums}
+/* Every choice on the death screen has the same weight: play again, the
+   optional rewarded revive, and the gem alternative. This avoids the
+   misleading "tiny ad link under a huge continue button" pattern. */
+.over-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:16px}
+.over-actions .btn{flex:1 1 160px;max-width:240px;padding:12px 14px;font-size:11.5px;min-height:44px}
+.over-actions .btn.hidden{display:none}
+.over-menu{margin-top:9px}
+.over-menu .btn{min-height:36px;padding:8px 18px;font-size:9.5px;box-shadow:0 3px 0 #b9c9d8}
+.over-note{margin:8px auto 0;max-width:360px;font-size:10.5px;line-height:1.35;font-weight:700;color:#5a7186;text-align:center}
+.over-note.hidden{display:none}
+.revive-video{font-size:10px;line-height:1;color:#c2273f}
+#btn-revive-gem .gem{width:12px;height:12px}
 @media (max-width:600px){
   #scr-over .menu{flex-direction:column;align-items:stretch;gap:8px}
   #scr-over .menu .btn{width:100%}
+  .over-actions .btn{max-width:none;flex:1 1 auto}
+  .over-menu{margin-top:7px}
 }
 
 /* ---------------- touch ---------------- */
@@ -543,7 +561,7 @@ body.touch .ctrl-grid{display:none}
   .ctrl-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){
-  .hud-top{gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 0}
+  .hud-top{gap:6px;padding:calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left))}
   .hud-left{gap:3px;padding:5px 7px}
   .hud-left-group{gap:4px}
   .shield-card{padding:3px 6px 3px 5px;gap:4px;border-radius:10px}
@@ -599,10 +617,10 @@ body.touch .ctrl-grid{display:none}
   .rule-hero{font-size:12px}
   .step span{font-size:11.5px}
   .over-stats{grid-template-columns:repeat(2,1fr)}
-  .coach{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .coach{bottom:calc(74px + var(--safe-bottom))}
 }
 @media (max-width:400px){
-  .hud-top{gap:5px;padding-left:8px;padding-right:8px}
+  .hud-top{gap:5px;padding-left:calc(8px + var(--safe-left));padding-right:calc(8px + var(--safe-right))}
   .hud-card{padding:5px 8px}
   .hud-left{padding:4px 6px;gap:2px}
   .shield-card{padding:2px 5px 2px 4px;gap:3px}
@@ -635,7 +653,7 @@ body.touch .ctrl-grid{display:none}
 }
 /* Compact portrait shop: keep all three ability cards and the skip button in reach. */
 @media (max-width:820px) and (max-height:720px) and (orientation:portrait){
-  #scr-draft{padding:6px}
+  #scr-draft{padding:calc(6px + var(--safe-top)) calc(6px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(6px + var(--safe-left))}
   #scr-draft .draft-msg:empty{display:none}
   .draft-head{gap:10px}
   .draft-head h2{font-size:20px;margin:3px 0 1px}
@@ -826,6 +844,10 @@ body.touch .ctrl-grid{display:none}
   .final-score{font-size:54px;margin-top:2px}
   .over-stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .over-stats div{padding:5px 4px}
+  .over-actions{gap:5px;margin-top:8px}
+  .over-actions .btn{min-height:32px;padding:6px 8px;font-size:9px}
+  .over-menu{margin-top:5px}
+  .over-menu .btn{min-height:28px;padding:5px 12px;font-size:8px}
 }
 /* ---------------- CrazyGames ad break ---------------- */
 .ad-overlay{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;
@@ -884,4 +906,84 @@ body.touch .ctrl-grid{display:none}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+
+/* ---------------- polish layer: targets, compact HUD, touch ---------------- */
+@media (max-width:600px){
+  .icon-btn{width:40px;height:40px;border-radius:13px}
+  .icon-btn::before{inset:-2px;border-radius:15px}
+  .x{width:40px;height:40px}
+}
+@media (max-height:430px){
+  .btn{min-height:44px;padding-top:8px;padding-bottom:8px}
+  .x{width:36px;height:36px}
+  .x::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+}
+
+/* ---------------- polish layer: readable small controls and tap targets ---------------- */
+.quest-claim,.shop-action,.shop-tabs button,.link{touch-action:manipulation}
+.quest-claim{min-height:40px}
+.shop-action{min-height:38px}
+.link::after{inset:-12px -6px}
+@media (pointer:coarse){
+  .quest-claim,.shop-action{min-height:44px}
+  .shop-tabs button{min-height:38px}
+}
+@media (max-width:600px){
+  .shop-card-copy b{font-size:10.5px}
+  .shop-card-copy p{font-size:9px;line-height:1.28}
+  .shop-action{font-size:9px;padding:6px 4px}
+  .shop-tabs button{font-size:9px;padding:7px 4px}
+  .quest-claim{font-size:9px;padding:6px 5px;min-width:64px}
+  .quest-meta{font-size:8.5px}
+  .over-stats span{font-size:8.5px}
+  .over-stats b{font-size:18px}
+}
+
+/* The footer links stay visually small; the extra hit area is vertical only,
+   so four links never overlap each other horizontally. */
+.link::after{inset:-15px -2px}
+.x::after{content:"";position:absolute;inset:-2px;border-radius:50%}
+@media (max-height:430px){.x::after{inset:-4px}}
+
+/* The phone HUD is dense but still has room for readable labels. */
+.over-stats span{font-size:8.5px}
+@media (max-width:600px){
+  .lives{font-size:17px}
+  .goal-line{font-size:9px}
+  .goal-line b{font-size:14px}
+  .goal-level{font-size:10.5px}
+  .goal-note{font-size:9.5px}
+  .score-label{font-size:8.5px}
+  .score{font-size:16px}
+}
+
+/* A 510px-tall desktop window is the awkward middle: the full title stack
+   is taller than the viewport, so drop the secondary sentence and shrink the
+   mascot before anything reaches the footer. */
+@media (max-height:520px) and (min-width:601px){
+  #scr-title .tagline2{display:none}
+  #scr-title .mascot{width:min(170px,42vw)}
+  #scr-title .title-wrap{padding:2px 0}
+  #scr-title .tagline{margin-top:12px}
+  #scr-title .stats-row{margin-top:8px}
+  #scr-title .quest-strip{margin-top:7px}
+}
+@media (max-height:500px) and (min-width:601px){
+  #scr-title .title-badge{display:none}
+  #scr-title .mascot{width:min(150px,38vw)}
+  #scr-title .title-wrap{padding:0}
+}
+
+
+/* Keep the expensive full-screen overlays out of the compositor when idle. */
+.fx-vignette{display:none}
+.fx-flash:not(.on){visibility:hidden}
+
+/* Leave the screen's own padding in the budget, so a tall panel never crosses
+   the viewport edge on 390-510px-tall windows. */
+.panel,.quests-panel,.shop-panel{max-height:calc(100vh - 72px)}
+@media (max-height:430px){
+  .panel,.quests-panel,.shop-panel{max-height:calc(100vh - 56px)}
 }
