@@ -730,6 +730,12 @@
 /* The smallest phones cannot fit the three cards, the mystery shield and
    the footer without scrolling the whole shop. Keep the shop on one screen
    there; the mystery capsule returns as soon as there is room for it. */
+/* Short landscape phones cannot fit the three cards, the mystery capsule
+   and the footer; the capsule returns as soon as the height allows it. */
+@media (max-height:430px){
+  #scr-draft .shield-shop{display:none}
+}
+
 @media (max-width:380px){
   #scr-draft{overflow-y:hidden}
   #scr-draft .draft-wrap{padding-top:8px;padding-bottom:2px;max-height:calc(100vh - 20px);overflow-y:auto}
