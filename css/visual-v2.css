@@ -593,7 +593,9 @@
   border-radius:16px;
 }
 #scr-draft .shield-shop.locked{
-  justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:min(100%,420px);margin-left:auto;margin-right:auto;
+  gap:5px;padding:8px 12px;
   text-align:center;
   background:linear-gradient(180deg,#eff9ff,#dcecff);
   border:2.5px dashed #5b43b8;
@@ -607,6 +609,7 @@
   align-items:center;
   flex:0 1 auto;
 }
+#scr-draft .shield-shop.locked .ss-icon{width:34px;height:34px;font-size:18px}
 #scr-draft .shield-shop.locked .ss-copy b{color:#4b3a94}
 #scr-draft .shield-shop.locked .ss-copy span{color:#6b7e93}
 
@@ -729,10 +732,10 @@
    there; the mystery capsule returns as soon as there is room for it. */
 @media (max-width:380px){
   #scr-draft{overflow-y:hidden}
-  #scr-draft .draft-wrap{padding-top:12px;padding-bottom:5px}
-  #scr-draft .draft-head{margin-bottom:7px}
+  #scr-draft .draft-wrap{padding-top:8px;padding-bottom:2px;max-height:calc(100vh - 20px);overflow-y:auto}
+  #scr-draft .draft-head{padding-bottom:6px;margin-bottom:4px}
   #scr-draft .shield-shop.locked{display:none}
-  #scr-draft .cards{gap:5px}
-  #scr-draft .card{padding-top:13px;padding-bottom:6px}
+  #scr-draft .cards{gap:3px}
+  #scr-draft .card{padding-top:11px;padding-bottom:3px}
   #scr-draft .draft-skip{margin-top:0}
 }
