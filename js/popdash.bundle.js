@@ -8758,6 +8758,10 @@ const BASE = {
   parryRadius: 32
 };
 
+/* Contact-damage lockout. The old 1.9s window let a player stand inside a
+   monster for almost six seconds before losing all four hearts; 0.9s keeps
+   a short escape window without making contact nearly free. */
+const HIT_IFRAME = 0.9;
 const SHIELD_UNLOCK_WAVE = 10;
 /* Shield levels are bought, never granted: 0 slots until the first purchase,
    then one more slot per level at a rising price. */
@@ -9526,7 +9530,7 @@ class World {
     if (this.wave > SHIELD_UNLOCK_WAVE && p.shield > 0) {
       p.shield -= 1;
       p.shieldFlash = 0.75;
-      p.invuln = 1.25;
+      p.invuln = HIT_IFRAME;
       p.hurtT = 0.18;
       p.dashT = 0;
       if (src) {
@@ -9567,7 +9571,7 @@ class World {
       return;
     }
     p.hp -= n;
-    p.invuln = 1.9;
+    p.invuln = HIT_IFRAME;
     p.hurtT = 0.4;
     p.dashT = 0;
     this.chain = 0;
