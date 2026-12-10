@@ -3511,10 +3511,10 @@ class Input {
     window.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (this.onAnyInput) this.onAnyInput();
-      /* Escape belongs to the portal player (it exits fullscreen). P is the
-         only keyboard pause key, so the game never steals that browser
-         action. */
-      if (e.code === "KeyP") {
+      /* P is the primary pause key. Escape also toggles pause in a normal
+         window; the browser still owns it in fullscreen, where it may exit
+         the mode before the page receives the key. */
+      if (e.code === "KeyP" || e.code === "Escape") {
         if (this.onPause) this.onPause();
       }
     }, { passive: true });
@@ -3753,6 +3753,26 @@ function showAdScreen() {
 /* The request can take several auctions. Block the UI immediately, but keep
    the game's music playing until the portal actually starts the video; the
    CrazyGames ad rules only allow muting on adStarted, not on request. */
+let adPlaceholderTimer = 0;
+function clearAdPlaceholderTimer() {
+  if (adPlaceholderTimer) {
+    clearTimeout(adPlaceholderTimer);
+    adPlaceholderTimer = 0;
+  }
+}
+function armAdPlaceholderTimer() {
+  clearAdPlaceholderTimer();
+  adPlaceholderTimer = setTimeout(function () {
+    adPlaceholderTimer = 0;
+    /* A portal pre-roll request can occasionally never call back. Do not
+       leave a calm placeholder over the over screen forever. */
+    if (game.state !== "ad" || game.adStarted) return;
+    game.adPending = false;
+    if (game.revivePending) game.revivePending = false;
+    finishAdBreak();
+    if (game.state === "over" && ui) ui.showOverNote(t("adUnavailable"));
+  }, 15000);
+}
 function beginAdPlaceholder() {
   if (game.state === "ad") return;
   game.adWasState = game.state;
@@ -3760,6 +3780,7 @@ function beginAdPlaceholder() {
   game.adPending = true;
   game.adStarted = false;
   if (adSub) adSub.textContent = t(game.revivePending ? "adReviveSub" : "adSub");
+  armAdPlaceholderTimer();
   showAdScreen();
 }
 /* Called by the SDK on adStarted (and by the mock when it starts). */
@@ -3771,10 +3792,12 @@ function beginAdBreak() {
     if (adSub) adSub.textContent = t(game.revivePending ? "adReviveSub" : "adSub");
     showAdScreen();
   }
+  clearAdPlaceholderTimer();
   game.adStarted = true;
   audio.setMuted(true);
 }
 function finishAdBreak() {
+  clearAdPlaceholderTimer();
   setAdOverlay(false);
   audio.setMuted(game.isMuted());
   game.adStarted = false;
@@ -4385,27 +4408,34 @@ function onGameOver(stats) {
   audio.stopMusic();
   const prevBest = game.runBestBefore === undefined ? profile.best : game.runBestBefore;
   const record = stats.score > profile.best && stats.score > 0;
-  profile.best = Math.max(profile.best, stats.score);
-  profile.bestWave = Math.max(profile.bestWave, stats.wave);
-  /* A revived run reports cumulative stats again. Credit only the new part so
-     total pops/time are not counted twice. */
-  profile.kills += Math.max(0, stats.kills - game.creditedKills);
-  profile.time += Math.max(0, stats.time - game.creditedTime);
-  profile.progress.dashes += Math.max(0, (stats.dashes || 0) - game.creditedDashes);
-  profile.progress.bosses += Math.max(0, (stats.bosses || 0) - game.creditedBosses);
-  if (!game.completedRunCredited) {
-    profile.progress.completedRuns += 1;
-    game.completedRunCredited = true;
-  }
-  game.creditedKills = stats.kills;
-  game.creditedTime = stats.time;
-  game.creditedDashes = stats.dashes || 0;
-  game.creditedBosses = stats.bosses || 0;
-  saveProfile(profile);
+  /* Queue the death card before profile bookkeeping. If a storage or portal
+     call ever throws, the run must still reach the over screen instead of
+     freezing with no UI. */
   game.pendingOver = { stats: stats, record: record, prevBest: prevBest };
   game.overTimer = 1.35;
-  cg.setGameplay(false);
-  if (record) cg.happyTime();
+  try {
+    profile.best = Math.max(profile.best, stats.score);
+    profile.bestWave = Math.max(profile.bestWave, stats.wave);
+    /* A revived run reports cumulative stats again. Credit only the new part so
+       total pops/time are not counted twice. */
+    profile.kills += Math.max(0, stats.kills - game.creditedKills);
+    profile.time += Math.max(0, stats.time - game.creditedTime);
+    profile.progress.dashes += Math.max(0, (stats.dashes || 0) - game.creditedDashes);
+    profile.progress.bosses += Math.max(0, (stats.bosses || 0) - game.creditedBosses);
+    if (!game.completedRunCredited) {
+      profile.progress.completedRuns += 1;
+      game.completedRunCredited = true;
+    }
+    game.creditedKills = stats.kills;
+    game.creditedTime = stats.time;
+    game.creditedDashes = stats.dashes || 0;
+    game.creditedBosses = stats.bosses || 0;
+    saveProfile(profile);
+    cg.setGameplay(false);
+    if (record) cg.happyTime();
+  } catch (e) {
+    errors.push("gameover: " + (e && e.message ? e.message : String(e)));
+  }
 }
 
 function pauseGame() {
@@ -4618,10 +4648,21 @@ function frame(now) {
     game.overTimer -= raw;
     if (game.overTimer <= 0) {
       const overStats = game.pendingOver.stats;
-      ui.showGameOver(overStats, profile, game.pendingOver.record, game.pendingOver.prevBest);
+      try {
+        ui.showGameOver(overStats, profile, game.pendingOver.record, game.pendingOver.prevBest);
+      } catch (e) {
+        errors.push("showOver: " + (e && e.message ? e.message : String(e)));
+        ui.show("over");
+      }
       game.pendingOver = null;
       scheduleAdBreak(overStats);
     }
+  }
+  /* Last line of defence: a completed over state must never leave a dead
+     screen behind. Ads and revives intentionally keep the over card hidden
+     while their dedicated UI owns the frame. */
+  if (game.state === "over" && !game.pendingOver && !game.adPending && !game.revivePending && ui.current !== "over") {
+    ui.show("over");
   }
 
   renderer.mouse = input.pointer.kind === "mouse" && input.pointer.active && !input.isTouch && game.state === "run" ? { x: input.pointer.x, y: input.pointer.y, kind: "mouse" } : null;

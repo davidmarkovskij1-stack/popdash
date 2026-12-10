@@ -444,49 +444,26 @@
 
 /* The poster logo used a centred text-stroke. Half of that stroke sat inside
    the glyph, so every letter had a dark hairline between its gradient fill
-   and the offset shadow. Paint the ink silhouette with a text shadow on the
-   base span, then lay the gradient fill over it as a generated second copy:
-   the fill covers the inside of the silhouette, leaving only the outside
-   edge. One text pass, no expensive filter stack, no line inside the glyph. */
+   and the offset shadow. The logo now renders one gradient layer through an
+   SVG outline filter: the ink silhouette is dilated and composited behind
+   the fill, with the hard offset shadows included in the same pass. There
+   is no second text layer to seam, and no expensive CSS filter stack. */
 #scr-title .logo{
-  --logo-outline:clamp(2.5px,.32vw,4px);
-  --logo-corner:clamp(1.8px,.23vw,2.8px);
-  filter:none;
+  filter:url(#logo-ink);
+  --logo-outline:3.2px;
 }
 #scr-title .logo .pop{--logo-fill:linear-gradient(180deg,#fff8be 0%,#ffd23f 46%,#ffb300 100%)}
 #scr-title .logo .dash{--logo-fill:linear-gradient(180deg,#ffc1ad 0%,#ff6b74 48%,#df334f 100%)}
 #scr-title .logo span{
   position:relative;
   display:inline-block;
-  background:none;
-  color:transparent;
-  -webkit-text-stroke-width:0;
-  -webkit-text-stroke-color:transparent;
-  text-shadow:
-    var(--logo-outline) 0 0 var(--ink),
-    calc(var(--logo-outline) * -1) 0 0 var(--ink),
-    0 var(--logo-outline) 0 var(--ink),
-    0 calc(var(--logo-outline) * -1) 0 var(--ink),
-    var(--logo-corner) var(--logo-corner) 0 var(--ink),
-    calc(var(--logo-corner) * -1) var(--logo-corner) 0 var(--ink),
-    var(--logo-corner) calc(var(--logo-corner) * -1) 0 var(--ink),
-    calc(var(--logo-corner) * -1) calc(var(--logo-corner) * -1) 0 var(--ink),
-    0 5px 0 var(--ink),
-    0 11px 0 var(--ink),
-    0 13px 0 rgba(29,43,64,.22);
-}
-#scr-title .logo span::after{
-  content:attr(data-text);
-  position:absolute;
-  left:0;
-  top:0;
   background:var(--logo-fill);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
+  -webkit-text-stroke-width:0;
+  -webkit-text-stroke-color:transparent;
   text-shadow:none;
-  pointer-events:none;
-  white-space:nowrap;
 }
 /* Only the active screen paints. Hidden screens (especially the animated
    title scene) used to keep animating under the arena and stealing frames. */
@@ -497,9 +474,6 @@
    tracking let the DASH outline touch the last P, which read as a bent
    letter. The extra paper gap keeps each glyph's outline intact. */
 #scr-title .logo .dash{margin-left:.12em}
-/* Backgrounds stop at the padding edge: this removes the thin subpixel
-   fringe where a rounded gradient button's fill met its border. */
-.btn,.icon-btn,.shop-action,.stat,.quest-strip,.quest-claim,.card{background-clip:padding-box}
 /* Give the hard offset shadows room inside the scrolling shop instead of
    clipping them at the footer seam. */
 .shop-scroll{padding-bottom:8px}
@@ -532,4 +506,251 @@
   text-shadow:0 2px 0 var(--ink);
   transform:rotate(12deg);
   pointer-events:none;
+}
+
+
+/* =====================================================================
+   V9 — the ability shop and the results card get a poster treatment:
+   framed paper, coloured card tabs, a centred mystery shield and a
+   striped, gold-stamped game-over panel. All static CSS, no filters and
+   no per-frame compositing beyond what the panels already had.
+   ===================================================================== */
+#scr-draft{
+  background:
+    radial-gradient(circle at 10% 14%,rgba(255,210,63,.42),transparent 30%),
+    radial-gradient(circle at 92% 8%,rgba(255,122,92,.28),transparent 28%),
+    radial-gradient(circle at 50% 108%,rgba(61,139,255,.2),transparent 42%),
+    linear-gradient(155deg,#5ecdf8 0%,#bfeaff 38%,#fff0c7 100%);
+}
+#scr-draft::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.4px,transparent 1.6px);
+  background-size:24px 24px;
+  opacity:.38;
+}
+#scr-draft .draft-wrap{
+  width:min(980px,100%);
+  position:relative;
+  padding:clamp(16px,2.3vw,24px) clamp(12px,2.4vw,28px) clamp(12px,2vw,20px);
+  background:linear-gradient(180deg,rgba(255,252,242,.98),rgba(255,241,210,.98));
+  border:3px solid var(--ink);
+  border-radius:28px;
+  box-shadow:0 12px 0 rgba(29,43,64,.18),0 24px 48px rgba(29,43,64,.16);
+}
+#scr-draft .draft-wrap::before{
+  content:"";
+  position:absolute;
+  top:-2px;
+  left:22px;
+  right:22px;
+  height:8px;
+  border-radius:0 0 6px 6px;
+  background:repeating-linear-gradient(90deg,#ffd23f 0 20px,#ff7a5c 20px 40px,#3d8bff 40px 60px);
+  opacity:.95;
+  pointer-events:none;
+}
+#scr-draft .draft-head{
+  position:relative;
+  padding-bottom:10px;
+  margin-bottom:12px;
+  border-bottom:2px dashed rgba(29,43,64,.18);
+}
+#scr-draft .title-badge.small{
+  background:linear-gradient(180deg,#ff9f8b,#ff6b74);
+  color:#fff;
+  box-shadow:0 3px 0 var(--ink);
+  transform:rotate(-1.5deg);
+}
+#scr-draft .draft-wallet{
+  padding:4px 10px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:#fff3c4;
+  box-shadow:0 3px 0 var(--ink);
+  color:#5a4300;
+}
+#scr-draft .cards{gap:12px}
+#scr-draft .card{
+  background:linear-gradient(180deg,#fffdf7,#fff0c9);
+  border:2.5px solid var(--ink);
+  border-radius:18px;
+  padding:18px 13px 11px;
+  box-shadow:0 5px 0 var(--ink);
+}
+#scr-draft .card:nth-child(2){background:linear-gradient(180deg,#f7fdff,#dff4ff)}
+#scr-draft .card:nth-child(3){background:linear-gradient(180deg,#fff8fc,#ffe2ee)}
+#scr-draft .card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:7px;
+  background:#ffd23f;
+  border-bottom:2px solid var(--ink);
+}
+#scr-draft .card:nth-child(2)::before{background:#3d8bff}
+#scr-draft .card:nth-child(3)::before{background:#ff7a8a}
+#scr-draft .card .ckey{top:11px;left:9px}
+#scr-draft .card .cbest{top:10px;right:9px}
+#scr-draft .card .cicon{background:#fff;border-color:var(--ink)}
+#scr-draft .card:nth-child(2) .cicon{background:#eef9ff}
+#scr-draft .card:nth-child(3) .cicon{background:#fff4f8}
+#scr-draft .card.cant{opacity:.85;border-style:dashed}
+#scr-draft .card.best{border-color:#c38f2d;background:linear-gradient(180deg,#fff9df,#ffe8a8);box-shadow:0 5px 0 #c38f2d}
+#scr-draft .card.best::before{background:#c38f2d}
+#scr-draft .draft-skip{
+  background:linear-gradient(180deg,#fffdf7,#fff1d0);
+  border:2px solid var(--ink);
+  box-shadow:0 3px 0 var(--ink);
+}
+#scr-draft .shield-shop{
+  border-radius:16px;
+}
+#scr-draft .shield-shop.locked{
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(180deg,#eff9ff,#dcecff);
+  border:2.5px dashed #5b43b8;
+  box-shadow:0 4px 0 rgba(91,67,184,.28);
+}
+#scr-draft .shield-shop.locked .ss-icon{
+  background:#e4ecff;
+  border-color:#6b52d6;
+}
+#scr-draft .shield-shop.locked .ss-copy{
+  align-items:center;
+  flex:0 1 auto;
+}
+#scr-draft .shield-shop.locked .ss-copy b{color:#4b3a94}
+#scr-draft .shield-shop.locked .ss-copy span{color:#6b7e93}
+
+/* Results: a warm ticket instead of a white sheet. */
+#scr-over{
+  background:
+    radial-gradient(circle at 14% 18%,rgba(255,210,63,.45),transparent 30%),
+    radial-gradient(circle at 86% 82%,rgba(255,122,92,.26),transparent 38%),
+    linear-gradient(155deg,#5ecdf8 0%,#bfeaff 44%,#fff0c7 100%);
+}
+#scr-over .over-wrap{
+  background:
+    radial-gradient(circle at 86% 6%,rgba(255,210,63,.46),transparent 30%),
+    linear-gradient(180deg,#fff8e2 0%,#ffe6b5 56%,#ffc993 100%);
+  border-radius:28px;
+  padding:24px 24px 20px;
+  box-shadow:0 12px 0 rgba(29,43,64,.2),0 24px 48px rgba(29,43,64,.2);
+  overflow:hidden;
+}
+#scr-over .over-wrap::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1.5px dashed rgba(29,43,64,.2);
+  border-radius:21px;
+  pointer-events:none;
+  z-index:0;
+}
+#scr-over .over-wrap::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:20px;
+  right:20px;
+  height:8px;
+  border-radius:0 0 6px 6px;
+  background:repeating-linear-gradient(90deg,#ffd23f 0 20px,#ff7a5c 20px 40px,#3d8bff 40px 60px);
+  pointer-events:none;
+  z-index:0;
+}
+#scr-over .over-wrap > *{position:relative;z-index:1}
+#scr-over .over-head .title-badge{
+  background:linear-gradient(180deg,#ff9f8b,#ff6b74);
+  color:#fff;
+  box-shadow:0 3px 0 var(--ink);
+  transform:rotate(-2deg);
+}
+#scr-over .final-score{
+  display:inline-block;
+  min-width:clamp(110px,18vw,160px);
+  margin-top:12px;
+  padding:2px 16px 4px;
+  background:linear-gradient(180deg,#fff7c2 0%,#ffd23f 58%,#ffb020 100%);
+  border:3px solid var(--ink);
+  border-radius:22px;
+  box-shadow:0 7px 0 var(--ink);
+  color:#3a2a00;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  font-size:clamp(56px,8vw,86px);
+  line-height:.95;
+}
+#scr-over .record.on{
+  background:#ff6b74;
+  color:#fff;
+  box-shadow:0 3px 0 var(--ink);
+}
+#scr-over .over-stats{gap:8px}
+#scr-over .over-stats div{
+  background:#fff8e8;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  box-shadow:0 3px 0 rgba(29,43,64,.18);
+}
+#scr-over .over-stats div:nth-child(1){background:#fff3c4}
+#scr-over .over-stats div:nth-child(2){background:#dff5ff}
+#scr-over .over-stats div:nth-child(3){background:#ffe2ea}
+#scr-over .over-stats div:nth-child(4){background:#e4f8e8}
+#scr-over .over-stats span{color:#5b4a31}
+#scr-over .over-stats b{color:var(--ink)}
+#scr-over .over-actions .btn{border-width:2.5px}
+#scr-over .over-actions .btn,
+#scr-over .over-menu .btn{box-shadow:0 4px 0 var(--ink)}
+#scr-over .over-menu .btn{box-shadow:0 3px 0 rgba(29,43,64,.35)}
+
+@media (max-width:600px){
+  #scr-draft .draft-wrap{
+    padding:15px 10px 12px;
+    border-radius:22px;
+  }
+  #scr-draft .draft-wrap::before{left:14px;right:14px;height:7px}
+  #scr-draft .draft-head{padding-bottom:8px;margin-bottom:9px}
+  #scr-draft .cards{gap:8px}
+  #scr-draft .card{padding:16px 10px 9px}
+  #scr-draft .card .ckey{top:10px;left:8px}
+  #scr-draft .card .cbest{top:9px;right:8px}
+  #scr-over .over-wrap{
+    padding:18px 12px 14px;
+    border-radius:22px;
+  }
+  #scr-over .over-wrap::before{inset:7px;border-radius:17px}
+  #scr-over .over-wrap::after{left:14px;right:14px;height:7px}
+  #scr-over .final-score{
+    min-width:92px;
+    margin-top:9px;
+    padding:1px 12px 3px;
+    border-width:2.5px;
+    border-radius:18px;
+    box-shadow:0 5px 0 var(--ink);
+    font-size:46px;
+  }
+  #scr-over .over-stats{gap:5px;margin-top:12px}
+  #scr-over .over-stats div{padding:6px 3px;border-radius:10px}
+  #scr-over .over-stats b{font-size:16px}
+  #scr-over .over-actions{margin-top:12px}
+}
+
+/* The smallest phones cannot fit the three cards, the mystery shield and
+   the footer without scrolling the whole shop. Keep the shop on one screen
+   there; the mystery capsule returns as soon as there is room for it. */
+@media (max-width:380px){
+  #scr-draft{overflow-y:hidden}
+  #scr-draft .draft-wrap{padding-top:12px;padding-bottom:5px}
+  #scr-draft .draft-head{margin-bottom:7px}
+  #scr-draft .shield-shop.locked{display:none}
+  #scr-draft .cards{gap:5px}
+  #scr-draft .card{padding-top:13px;padding-bottom:6px}
+  #scr-draft .draft-skip{margin-top:0}
 }

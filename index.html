@@ -12,11 +12,29 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23bfeaff'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%233d8bff' stroke='%23233042' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='39' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='27' cy='32' r='2' fill='%23233042'/%3E%3Ccircle cx='40' cy='32' r='2' fill='%23233042'/%3E%3Cpath d='M27 41q5 5 10 0' fill='none' stroke='%23233042' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
-  <link rel="stylesheet" href="css/style.css?v=20261209c8" />
-<link rel="stylesheet" href="css/visual-v2.css?v=20261209c8" />
+  <link rel="stylesheet" href="css/style.css?v=20261209c9" />
+<link rel="stylesheet" href="css/visual-v2.css?v=20261209c9" />
 <!-- Portal SDKs are optional and loaded by js/crazygames.js only when present. -->
 </head>
 <body>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="logo-ink" x="-20%" y="-40%" width="140%" height="190%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="outline"/>
+    <feFlood flood-color="#233042" result="ink"/>
+    <feComposite in="ink" in2="outline" operator="in" result="outlineInk"/>
+    <feOffset in="outlineInk" dx="0" dy="13" result="shadow3"/>
+    <feComponentTransfer in="shadow3" result="shadow3a"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+    <feOffset in="outlineInk" dx="0" dy="11" result="shadow2"/>
+    <feOffset in="outlineInk" dx="0" dy="5" result="shadow1"/>
+    <feMerge>
+      <feMergeNode in="shadow3a"/>
+      <feMergeNode in="shadow2"/>
+      <feMergeNode in="shadow1"/>
+      <feMergeNode in="outlineInk"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</svg>
 <div id="app">
   <canvas id="game"></canvas>
   <div id="fx-vignette" class="fx-vignette"></div>
@@ -92,7 +110,7 @@
       </div>
       <div class="title-wrap">
         <div class="title-badge" data-i18n="eyebrow">A BRIGHT LITTLE ARCADE</div>
-        <h1 class="logo"><span class="pop" data-text="POP">POP</span><span class="dash" data-text="DASH">DASH</span></h1>
+        <h1 class="logo"><span class="pop">POP</span><span class="dash">DASH</span></h1>
         <p class="tagline" data-i18n="tagline">Dash through. Pop everything.</p>
         <p class="tagline2" data-i18n="tagline2">Dash-only arcade. Pop monsters, buy abilities, beat your record.</p>
         <div class="title-hero" aria-hidden="true">
@@ -226,7 +244,7 @@
         </div>
         <div class="ctrl-grid">
           <div class="ctrl"><div class="ctrl-keys"><kbd>LMB</kbd><kbd>TAP</kbd></div><span data-i18n="ctrlDash">DASH</span></div>
-          <div class="ctrl"><div class="ctrl-keys"><kbd>P</kbd></div><span data-i18n="ctrlPause">PAUSE</span></div>
+          <div class="ctrl"><div class="ctrl-keys"><kbd>P</kbd><kbd>ESC</kbd></div><span data-i18n="ctrlPause">PAUSE</span></div>
           <div class="ctrl"><div class="ctrl-keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div><span data-i18n="ctrlPick">PICK</span></div>
         </div>
         <p class="tip touch-tip" data-i18n="touchHelp">Phone: tap anywhere to dash there.</p>
@@ -337,7 +355,7 @@
 </div>
 
 <!-- Classic bundle: works from file:// as well as from static hosting. -->
-<script src="js/popdash.bundle.js?v=20261209c8" defer></script>
+<script src="js/popdash.bundle.js?v=20261209c9" defer></script>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#bfeaff;color:#233042;font:700 16px system-ui">POPDASH needs JavaScript.</div></noscript>
 </body>
 </html>
