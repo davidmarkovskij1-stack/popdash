@@ -125,7 +125,7 @@
 }
 #scr-title .logo .dash{
   color:transparent;background:linear-gradient(180deg,#ffc1ad 0%,#ff6b74 48%,#df334f 100%);
-  -webkit-background-clip:text;background-clip:text;transform:rotate(1.6deg) translateY(5px);margin-left:-.01em;
+  -webkit-background-clip:text;background-clip:text;transform:rotate(1.6deg) translateY(5px);margin-left:.12em;
 }
 #scr-title .tagline{
   max-width:620px;margin:18px 0 0;font-size:clamp(18px,2.1vw,28px);line-height:1.1;
@@ -491,3 +491,45 @@
 /* Only the active screen paints. Hidden screens (especially the animated
    title scene) used to keep animating under the arena and stealing frames. */
 .screen:not(.on){display:none}
+
+
+/* Keep the poster spans comfortably clear of each other: the old negative
+   tracking let the DASH outline touch the last P, which read as a bent
+   letter. The extra paper gap keeps each glyph's outline intact. */
+#scr-title .logo .dash{margin-left:.12em}
+/* Backgrounds stop at the padding edge: this removes the thin subpixel
+   fringe where a rounded gradient button's fill met its border. */
+.btn,.icon-btn,.shop-action,.stat,.quest-strip,.quest-claim,.card{background-clip:padding-box}
+/* Give the hard offset shadows room inside the scrolling shop instead of
+   clipping them at the footer seam. */
+.shop-scroll{padding-bottom:8px}
+/* Solid score lettering: keep the centred stroke behind the fill instead of
+   letting it paint a hairline inside the glyphs. */
+.over-score{paint-order:stroke fill}
+
+/* A short two-colour rule under every panel title. It is just a pseudo
+   element, so the panels gain a designed detail without another image or
+   a per-frame filter. */
+.panel-head h2::after{
+  content:"";
+  display:block;
+  width:38px;
+  height:3px;
+  margin-top:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,#ffd23f,#ff7a5c);
+  opacity:.9;
+}
+/* One tiny paper spark on the title badge, drawn as type so it stays crisp. */
+#scr-title .title-badge{position:relative}
+#scr-title .title-badge::after{
+  content:"✦";
+  position:absolute;
+  right:-19px;
+  top:-13px;
+  color:#ffd23f;
+  font:900 18px/1 var(--font);
+  text-shadow:0 2px 0 var(--ink);
+  transform:rotate(12deg);
+  pointer-events:none;
+}

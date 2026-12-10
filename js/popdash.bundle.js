@@ -5331,6 +5331,17 @@ class Renderer {
         v: rand(0.003, 0.009), a: rand(0.35, 0.7)
       });
     }
+    /* A handful of crisp paper motes in the sky. They are screen-space,
+       axis-aligned rectangles (no gradients, no blur) so fourteen of them
+       cost less than one shadowed cloud. */
+    this.motes = [];
+    for (let i = 0; i < 14; i++) {
+      this.motes.push({
+        x: rand(0, 1), y: rand(0.06, 0.94), s: rand(1.4, 3.1),
+        v: rand(0.0015, 0.005), a: rand(0.10, 0.24),
+        c: CONFETTI[i % CONFETTI.length], rot: rand(0, TAU), spin: rand(-0.45, 0.45)
+      });
+    }
     /* One soft white puff, reused for every cloud. This avoids building
        six radial gradients on every single frame (costly on phones). */
     const cs = document.createElement("canvas");
@@ -5450,6 +5461,7 @@ class Renderer {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.drawSky(ctx);
     this.drawClouds(ctx);
+    this.drawMotes(ctx);
     ctx.save();
     ctx.translate(this.w / 2 + this.cam.sx, this.h / 2 + this.cam.sy);
     const s = this.scale * this.cam.zoom;
@@ -5502,6 +5514,23 @@ class Renderer {
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  drawMotes(ctx) {
+    const w = this.w, h = this.h;
+    for (let i = 0; i < this.motes.length; i++) {
+      const m = this.motes[i];
+      const x = ((m.x + this.t * m.v * 0.11) % 1.08) * w - this.cam.x * 0.018;
+      const y = ((m.y + this.t * m.v * 0.42) % 1.04) * h - this.cam.y * 0.018;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(m.rot + this.t * m.spin);
+      ctx.globalAlpha = m.a * (0.7 + 0.3 * Math.sin(this.t * 1.7 + m.rot));
+      ctx.fillStyle = m.c;
+      ctx.fillRect(-m.s / 2, -m.s / 2, m.s, m.s * 0.72);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
   }
 
   drawClouds(ctx) {
@@ -5772,6 +5801,26 @@ class Renderer {
     ctx.stroke();
     circle(ctx, 0, 0, R * 0.63);
     ctx.stroke();
+    ctx.restore();
+
+    /* Twelve tiny chalk crosses around the outer ring: enough to make the
+       arena feel hand-finished, cheap because this layer is built once. */
+    ctx.save();
+    ctx.globalAlpha = th.dark ? 0.26 : 0.15;
+    ctx.strokeStyle = th.line;
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * TAU + 0.13;
+      const x = Math.cos(a) * R * 0.86;
+      const y = Math.sin(a) * R * 0.86;
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y);
+      ctx.lineTo(x + 5, y);
+      ctx.moveTo(x, y - 5);
+      ctx.lineTo(x, y + 5);
+      ctx.stroke();
+    }
     ctx.restore();
 
     ctx.save();
@@ -8753,7 +8802,7 @@ const BASE = {
   maxCharges: 3,
   recharge: 1.05,
   moveSpeed: 0,
-  maxHp: 4,
+  maxHp: 3,
   chainWindow: 3.6,
   parryRadius: 32
 };
@@ -8761,7 +8810,7 @@ const BASE = {
 /* Contact-damage lockout. The old 1.9s window let a player stand inside a
    monster for almost six seconds before losing all four hearts; 0.9s keeps
    a short escape window without making contact nearly free. */
-const HIT_IFRAME = 0.9;
+const HIT_IFRAME = 0.65;
 const SHIELD_UNLOCK_WAVE = 10;
 /* Shield levels are bought, never granted: 0 slots until the first purchase,
    then one more slot per level at a rising price. */
@@ -8829,7 +8878,7 @@ class World {
   makePlayer() {
     return {
       x: 0, y: 0, vx: 0, vy: 0, r: 14,
-      hp: 4, maxHp: 4,
+      hp: 3, maxHp: 3,
       charges: 3, chargeFrac: 0,
       shield: 0, shieldFlash: 0, dashCd: 0,
       dashT: 0, dashDir: { x: 0, y: -1 },
