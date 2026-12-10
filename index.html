@@ -11,29 +11,11 @@
 <meta property="og:description" content="Dash through monsters, refill charges, unlock abilities and beat bosses." />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23bfeaff'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%233d8bff' stroke='%23233042' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='39' cy='31' r='4.5' fill='%23fff'/%3E%3Ccircle cx='27' cy='32' r='2' fill='%23233042'/%3E%3Ccircle cx='40' cy='32' r='2' fill='%23233042'/%3E%3Cpath d='M27 41q5 5 10 0' fill='none' stroke='%23233042' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/style.css?v=20261209c10" />
-<link rel="stylesheet" href="css/visual-v2.css?v=20261209c10" />
+<link rel="stylesheet" href="css/style.css?v=20261210c11" />
+<link rel="stylesheet" href="css/visual-v2.css?v=20261210c11" />
 <!-- Portal SDKs are optional and loaded by js/crazygames.js only when present. -->
 </head>
 <body>
-<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="logo-ink" x="-20%" y="-40%" width="140%" height="190%" color-interpolation-filters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="outline"/>
-    <feFlood flood-color="#233042" result="ink"/>
-    <feComposite in="ink" in2="outline" operator="in" result="outlineInk"/>
-    <feOffset in="outlineInk" dx="0" dy="13" result="shadow3"/>
-    <feComponentTransfer in="shadow3" result="shadow3a"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
-    <feOffset in="outlineInk" dx="0" dy="11" result="shadow2"/>
-    <feOffset in="outlineInk" dx="0" dy="5" result="shadow1"/>
-    <feMerge>
-      <feMergeNode in="shadow3a"/>
-      <feMergeNode in="shadow2"/>
-      <feMergeNode in="shadow1"/>
-      <feMergeNode in="outlineInk"/>
-      <feMergeNode in="SourceGraphic"/>
-    </feMerge>
-  </filter>
-</svg>
 <div id="app">
   <canvas id="game"></canvas>
   <div id="fx-vignette" class="fx-vignette"></div>
@@ -109,7 +91,33 @@
       </div>
       <div class="title-wrap">
         <div class="title-badge" data-i18n="eyebrow">A BRIGHT LITTLE ARCADE</div>
-        <h1 class="logo"><span class="pop">POP</span><span class="dash">DASH</span></h1>
+        <h1 class="logo" aria-label="POPDASH">
+          <span class="logo-a11y">POPDASH</span>
+          <svg class="logo-svg" viewBox="0 0 850 172" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="logo-pop-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff8be"/><stop offset=".46" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb300"/>
+              </linearGradient>
+              <linearGradient id="logo-dash-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffc1ad"/><stop offset=".48" stop-color="#ff6b74"/><stop offset="1" stop-color="#df334f"/>
+              </linearGradient>
+            </defs>
+            <g class="logo-shadow" aria-hidden="true">
+              <text x="20" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" opacity=".22" transform="translate(0 13) rotate(-3 188 105)">POP</text>
+              <text x="20" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" transform="translate(0 11) rotate(-3 188 105)">POP</text>
+              <text x="20" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" transform="translate(0 5) rotate(-3 188 105)">POP</text>
+              <text x="376" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" opacity=".22" transform="translate(0 13) rotate(1.6 600 105)">DASH</text>
+              <text x="376" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" transform="translate(0 11) rotate(1.6 600 105)">DASH</text>
+              <text x="376" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="#233042" transform="translate(0 5) rotate(1.6 600 105)">DASH</text>
+            </g>
+            <g transform="rotate(-3 188 105)">
+              <text x="20" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="url(#logo-pop-fill)" stroke="#233042" stroke-width="6.4" stroke-linejoin="round" paint-order="stroke fill">POP</text>
+            </g>
+            <g transform="rotate(1.6 600 105)">
+              <text x="376" y="150" style="font:400 178px 'Bungee','Rubik',sans-serif;letter-spacing:-9.79px" fill="url(#logo-dash-fill)" stroke="#233042" stroke-width="6.4" stroke-linejoin="round" paint-order="stroke fill">DASH</text>
+            </g>
+          </svg>
+        </h1>
         <p class="tagline" data-i18n="tagline">Dash through. Pop everything.</p>
         <p class="tagline2" data-i18n="tagline2">Dash-only arcade. Pop monsters, buy abilities, beat your record.</p>
         <div class="title-hero" aria-hidden="true">
@@ -354,7 +362,7 @@
 </div>
 
 <!-- Classic bundle: works from file:// as well as from static hosting. -->
-<script src="js/popdash.bundle.js?v=20261209c10" defer></script>
+<script src="js/popdash.bundle.js?v=20261210c11" defer></script>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#bfeaff;color:#233042;font:700 16px system-ui">POPDASH needs JavaScript.</div></noscript>
 </body>
 </html>

@@ -115,18 +115,6 @@
   font-weight:400;font-size:clamp(80px,13.2vw,178px);line-height:.84;letter-spacing:-.055em;
   filter:none;
 }
-#scr-title .logo span{
-  text-shadow:none;
-  -webkit-text-stroke:clamp(4px,.55vw,7px) var(--ink);
-}
-#scr-title .logo .pop{
-  color:transparent;background:linear-gradient(180deg,#fff8be 0%,#ffd23f 46%,#ffb300 100%);
-  -webkit-background-clip:text;background-clip:text;transform:rotate(-3deg) translateY(-2px);
-}
-#scr-title .logo .dash{
-  color:transparent;background:linear-gradient(180deg,#ffc1ad 0%,#ff6b74 48%,#df334f 100%);
-  -webkit-background-clip:text;background-clip:text;transform:rotate(1.6deg) translateY(5px);margin-left:.12em;
-}
 #scr-title .tagline{
   max-width:620px;margin:18px 0 0;font-size:clamp(18px,2.1vw,28px);line-height:1.1;
   letter-spacing:-.015em;color:var(--ink);font-weight:900;text-wrap:balance;
@@ -241,6 +229,7 @@
   .title-hero{width:min(360px,32vw);right:-55px}
 }
 @media (max-width:980px){
+  #scr-title .logo-svg{margin:0 auto}
   #scr-title .title-wrap{width:min(720px,94vw);padding:8px 0 6px;text-align:center}
   #scr-title .title-badge{transform:rotate(-2deg)}
   #scr-title .logo{justify-content:center;font-size:clamp(62px,14.5vw,94px)}
@@ -253,7 +242,7 @@
   #scr-title .build{text-align:center}
   .title-hero{
     position:relative;right:auto;top:auto;transform:none;width:min(250px,54vw);
-    margin:3px auto -12px;animation:hero-bob 4.8s ease-in-out infinite;
+    margin:9px auto -10px;animation:hero-bob 4.8s ease-in-out infinite;
   }
   .title-hero-svg{max-height:230px}
   .ts-sun{right:5vw;top:7vh;width:30vmin;height:30vmin}
@@ -276,7 +265,7 @@
   #scr-title .quest-strip{width:min(360px,100%);margin-top:10px}
   #scr-title .foot-row{margin-top:10px;gap:5px;font-size:10px}
   #scr-title .build{font-size:8px;margin-top:7px}
-  .title-hero{width:min(205px,50vw);margin-top:0;margin-bottom:-10px}
+  .title-hero{width:min(205px,50vw);margin-top:8px;margin-bottom:-10px}
   .title-hero-svg{max-height:185px}
   .ts-cloud{opacity:.55}
   .ts-c1{left:3vw;top:14vh;transform:scale(.65)}
@@ -433,7 +422,7 @@
   .goal-sub{flex-wrap:wrap;row-gap:1px;white-space:normal}
   .goal-note{max-width:100%;overflow:visible}
 }
-@media (max-width:600px),(max-height:430px){
+@media (max-width:600px),(max-height:620px){
   /* Long rules lists scroll, but the close control and the primary
      "let's go" action should never be below the fold. */
   .help-panel .panel-head{position:sticky;top:0;z-index:2;background:var(--paper);
@@ -442,28 +431,22 @@
     padding-top:8px;margin-top:6px}
 }
 
-/* The poster logo used a centred text-stroke. Half of that stroke sat inside
-   the glyph, so every letter had a dark hairline between its gradient fill
-   and the offset shadow. The logo now renders one gradient layer through an
-   SVG outline filter: the ink silhouette is dilated and composited behind
-   the fill, with the hard offset shadows included in the same pass. There
-   is no second text layer to seam, and no expensive CSS filter stack. */
+/* The poster logo is one SVG text layer. The old filter/background-clip
+   stack could clip the first or last glyph at the span edge, and a centred
+   CSS stroke left a hairline inside every letter. SVG paints the stroke
+   behind the gradient (paint-order) and keeps its own shadow layers, so
+   the P is complete at every size and there is no inner seam. */
 #scr-title .logo{
-  filter:url(#logo-ink);
-  --logo-outline:3.2px;
+  display:flex;align-items:flex-start;justify-content:flex-start;
+  margin:8px 0 0;padding:0;line-height:0;filter:none;
 }
-#scr-title .logo .pop{--logo-fill:linear-gradient(180deg,#fff8be 0%,#ffd23f 46%,#ffb300 100%)}
-#scr-title .logo .dash{--logo-fill:linear-gradient(180deg,#ffc1ad 0%,#ff6b74 48%,#df334f 100%)}
-#scr-title .logo span{
-  position:relative;
-  display:inline-block;
-  background:var(--logo-fill);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  -webkit-text-stroke-width:0;
-  -webkit-text-stroke-color:transparent;
-  text-shadow:none;
+#scr-title .logo-svg{
+  display:block;flex:0 0 auto;width:4.78em;max-width:100%;height:auto;
+  overflow:visible;
+}
+#scr-title .logo-a11y{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
 }
 /* Only the active screen paints. Hidden screens (especially the animated
    title scene) used to keep animating under the arena and stealing frames. */
@@ -473,7 +456,6 @@
 /* Keep the poster spans comfortably clear of each other: the old negative
    tracking let the DASH outline touch the last P, which read as a bent
    letter. The extra paper gap keeps each glyph's outline intact. */
-#scr-title .logo .dash{margin-left:.12em}
 /* Give the hard offset shadows room inside the scrolling shop instead of
    clipping them at the footer seam. */
 .shop-scroll{padding-bottom:8px}
