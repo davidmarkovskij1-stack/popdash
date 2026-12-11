@@ -770,10 +770,10 @@
   #scr-over .over-stats span{font-size:7px}
   #scr-over .over-stats b{font-size:14px}
   #scr-over .over-actions{margin-top:8px;gap:5px}
-  #scr-over .over-actions .btn{min-height:36px;padding:7px 12px;font-size:10px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+  #scr-over .over-actions .btn{min-height:44px;padding:7px 12px;font-size:10px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
   #scr-over .over-actions .btn-primary{min-width:0}
   #scr-over .over-menu{margin-top:4px}
-  #scr-over .over-menu .btn{padding:5px 12px;font-size:9px;min-height:30px;box-shadow:0 2px 0 rgba(29,43,64,.35)}
+  #scr-over .over-menu .btn{padding:5px 12px;font-size:9px;min-height:44px;box-shadow:0 2px 0 rgba(29,43,64,.35)}
 }
 
 @media (max-width:380px){
