@@ -622,8 +622,8 @@
 }
 #scr-over .over-wrap{
   background:
-    radial-gradient(circle at 86% 6%,rgba(255,210,63,.46),transparent 30%),
-    linear-gradient(180deg,#fff8e2 0%,#ffe6b5 56%,#ffc993 100%);
+    radial-gradient(circle at 86% 6%,rgba(255,210,63,.34),transparent 30%),
+    linear-gradient(180deg,#fffdf7 0%,#fff3d8 58%,#ffe2ab 100%);
   border-radius:28px;
   padding:24px 24px 20px;
   box-shadow:0 12px 0 rgba(29,43,64,.2),0 24px 48px rgba(29,43,64,.2);
