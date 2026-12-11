@@ -8374,6 +8374,11 @@ class UI {
   setReviveOptions(adOn, gemOn) {
     if (this.refs.reviveAd) this.refs.reviveAd.classList.toggle("hidden", !adOn);
     if (this.refs.reviveGem) this.refs.reviveGem.classList.toggle("hidden", !gemOn);
+    /* CrazyGames requires the continue-without-ad choice to match the ad
+       choice in size, font and colour. This class keeps all three over
+       actions identical only while a revive is actually offered. */
+    const wrap = this.refs.reviveAd && this.refs.reviveAd.closest(".over-wrap");
+    if (wrap) wrap.classList.toggle("has-revive", !!(adOn || gemOn));
     if (this.refs.reviveGemLabel) {
       this.refs.reviveGemLabel.textContent = t("reviveGem", { n: 5 });
     }

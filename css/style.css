@@ -381,7 +381,7 @@ input[type=range]{width:138px;accent-color:var(--blue)}
 .shield-shop.locked .ss-icon{background:#e5ebf2;border-color:rgba(90,105,125,.28);color:#4d647b}
 .shield-shop .ss-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .shield-shop .ss-copy b{font-family:var(--display);font-size:14px;letter-spacing:.01em;color:#3e2d86}
-.shield-shop.locked .ss-copy b,.shield-shop.locked .ss-copy span{filter:blur(3px);opacity:.5;user-select:none}
+.shield-shop.locked .ss-copy b,.shield-shop.locked .ss-copy span{opacity:.82;user-select:none}
 .shield-shop .ss-copy span{font-size:9.5px;line-height:1.25;color:#6b7e93;font-weight:700}
 .shield-shop .ss-new{display:inline-block;margin-left:5px;padding:2px 5px;border-radius:5px;background:#ffe06a;
   color:#5a4300;font-size:6.5px;font-style:normal;letter-spacing:.08em;vertical-align:1px}
@@ -530,6 +530,12 @@ input[type=range]{width:138px;accent-color:var(--blue)}
 .over-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:16px}
 .over-actions .btn{flex:1 1 160px;max-width:240px;padding:12px 14px;font-size:11.5px;min-height:44px}
 .over-actions .btn.hidden{display:none}
+/* The rewarded revive and the plain retry must read as equal choices. */
+#scr-over .over-wrap.has-revive .over-actions .btn{
+  flex:1 1 160px;min-width:0;max-width:240px;
+  background:linear-gradient(180deg,#fffdf7,#fff5dd);color:var(--ink);
+  border-color:var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.5);
+}
 .over-menu{margin-top:9px}
 .over-menu .btn{min-height:36px;padding:8px 18px;font-size:9.5px;box-shadow:0 3px 0 #b9c9d8}
 .over-note{margin:8px auto 0;max-width:360px;font-size:10.5px;line-height:1.35;font-weight:700;color:#5a7186;text-align:center}

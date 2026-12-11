@@ -422,13 +422,25 @@
   .goal-sub{flex-wrap:wrap;row-gap:1px;white-space:normal}
   .goal-note{max-width:100%;overflow:visible}
 }
+@media (max-height:640px){
+  #scr-title .tagline2{display:none}
+}
+@media (max-height:560px){
+  /* Keep the play CTA in view on short desktop/landscape windows; the
+     mascot is decorative and returns when the height allows it. */
+  #scr-title .title-hero{display:none}
+}
 @media (max-width:600px),(max-height:620px){
   /* Long rules lists scroll, but the close control and the primary
      "let's go" action should never be below the fold. */
-  .help-panel .panel-head{position:sticky;top:0;z-index:2;background:var(--paper);
+  .panel-head{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#fffdf7,#fff3d8);
     padding-bottom:6px;margin-top:-2px}
-  .help-panel > .panel-foot{position:sticky;bottom:0;z-index:2;background:var(--paper);
+  .help-panel > .panel-foot{position:sticky;bottom:0;z-index:2;background:linear-gradient(180deg,#fffdf7,#fff3d8);
     padding-top:8px;margin-top:6px}
+  .settings-panel > .panel-foot,
+  .quests-panel > .panel-foot,
+  .shop-panel > .panel-foot{position:sticky;bottom:0;z-index:2;
+    background:linear-gradient(180deg,#fffdf7,#fff3d8);padding-top:7px;margin-top:5px}
 }
 
 /* The poster logo is one SVG text layer. The old filter/background-clip
@@ -742,7 +754,8 @@
     box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #fff;
   }
   #scr-over .final-score{font-size:42px}
-  #scr-over .over-actions .btn-primary{min-width:0;width:min(100%,280px)}
+  #scr-over .over-actions .btn-primary{min-width:0;width:100%}
+  #scr-over .over-wrap.has-revive .over-actions .btn{width:100%;max-width:none;flex:0 0 auto}
   #scr-over .over-stats{gap:5px;margin-top:12px}
   #scr-over .over-stats div{padding:6px 3px;border-radius:10px}
   #scr-over .over-stats b{font-size:16px}
