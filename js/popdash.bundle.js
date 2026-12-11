@@ -8843,7 +8843,7 @@ const BASE = {
   maxCharges: 3,
   recharge: 1.05,
   moveSpeed: 0,
-  maxHp: 3,
+  maxHp: 4,
   chainWindow: 3.6,
   parryRadius: 32
 };
@@ -8919,7 +8919,7 @@ class World {
   makePlayer() {
     return {
       x: 0, y: 0, vx: 0, vy: 0, r: 14,
-      hp: 3, maxHp: 3,
+      hp: 4, maxHp: 4,
       charges: 3, chargeFrac: 0,
       shield: 0, shieldFlash: 0, dashCd: 0,
       dashT: 0, dashDir: { x: 0, y: -1 },

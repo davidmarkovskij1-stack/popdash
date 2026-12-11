@@ -651,32 +651,55 @@
   z-index:0;
 }
 #scr-over .over-wrap > *{position:relative;z-index:1}
+#scr-over .over-wrap{
+  width:min(560px,94vw);
+}
+#scr-over .over-head{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+}
+#scr-over .over-badge-row{display:flex;justify-content:center}
 #scr-over .over-head .title-badge{
   background:linear-gradient(180deg,#ff9f8b,#ff6b74);
   color:#fff;
   box-shadow:0 3px 0 var(--ink);
-  transform:rotate(-2deg);
+  transform:rotate(-1.5deg);
+}
+#scr-over .score-plate{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:min(100%,250px);min-width:0;
+  margin-top:10px;padding:8px 26px 10px;
+  background:linear-gradient(180deg,#fffdf7 0%,#fff1bd 100%);
+  border:3px solid var(--ink);
+  border-radius:18px;
+  box-shadow:0 6px 0 var(--ink),inset 0 2px 0 #fff;
+}
+#scr-over .score-caption{
+  font-size:9px;line-height:1;letter-spacing:.22em;font-weight:900;
+  color:#9a5a00;text-transform:uppercase;
 }
 #scr-over .final-score{
-  display:inline-block;
-  min-width:clamp(110px,18vw,160px);
-  margin-top:12px;
-  padding:2px 16px 4px;
-  background:linear-gradient(180deg,#fff7c2 0%,#ffd23f 58%,#ffb020 100%);
-  border:3px solid var(--ink);
-  border-radius:22px;
-  box-shadow:0 7px 0 var(--ink);
-  color:#3a2a00;
-  -webkit-text-stroke:0;
-  text-shadow:none;
-  font-size:clamp(56px,8vw,86px);
-  line-height:.95;
+  display:block;
+  min-width:0;margin:5px 0 0;padding:0;
+  background:none;border:0;box-shadow:none;
+  color:#2a1c05;
+  -webkit-text-stroke:0;text-shadow:none;
+  font-size:clamp(38px,4.8vw,56px);
+  line-height:.9;
+  letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;
 }
 #scr-over .record.on{
   background:#ff6b74;
   color:#fff;
   box-shadow:0 3px 0 var(--ink);
+  margin-top:9px;
 }
+#scr-over .over-stats{margin-top:16px}
+#scr-over .over-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+#scr-over .over-actions .btn-primary{min-width:210px}
+#scr-over .over-menu{margin-top:8px}
+#scr-over .over-menu .btn{font-size:10px;padding:8px 15px}
 #scr-over .over-stats{gap:8px}
 #scr-over .over-stats div{
   background:#fff8e8;
@@ -712,15 +735,14 @@
   }
   #scr-over .over-wrap::before{inset:7px;border-radius:17px}
   #scr-over .over-wrap::after{left:14px;right:14px;height:7px}
-  #scr-over .final-score{
-    min-width:92px;
-    margin-top:9px;
-    padding:1px 12px 3px;
-    border-width:2.5px;
-    border-radius:18px;
-    box-shadow:0 5px 0 var(--ink);
-    font-size:46px;
+  #scr-over .score-plate{
+    width:min(100%,220px);
+    margin-top:8px;padding:6px 18px 8px;
+    border-width:2.5px;border-radius:16px;
+    box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #fff;
   }
+  #scr-over .final-score{font-size:42px}
+  #scr-over .over-actions .btn-primary{min-width:0;width:min(100%,280px)}
   #scr-over .over-stats{gap:5px;margin-top:12px}
   #scr-over .over-stats div{padding:6px 3px;border-radius:10px}
   #scr-over .over-stats b{font-size:16px}
@@ -734,6 +756,24 @@
    and the footer; the capsule returns as soon as the height allows it. */
 @media (max-height:430px){
   #scr-draft .shield-shop{display:none}
+  /* Short landscape results: keep the score, stats and both actions on one
+     screen instead of letting the ticket run under the viewport. */
+  #scr-over .over-wrap{padding:12px 18px 10px;border-radius:20px}
+  #scr-over .over-wrap::before{inset:6px;border-radius:16px}
+  #scr-over .over-wrap::after{left:14px;right:14px;height:6px}
+  #scr-over .over-head .title-badge{font-size:8px;padding:4px 10px;box-shadow:0 2px 0 var(--ink)}
+  #scr-over .score-plate{width:210px;margin-top:5px;padding:4px 18px 6px;border-width:2.5px;box-shadow:0 4px 0 var(--ink),inset 0 1px 0 #fff}
+  #scr-over .final-score{font-size:36px;margin-top:3px}
+  #scr-over .record.on{margin-top:4px;padding:2px 8px;font-size:8px;box-shadow:0 2px 0 var(--ink)}
+  #scr-over .over-stats{margin-top:8px;gap:5px}
+  #scr-over .over-stats div{padding:4px 3px;border-width:1.5px;border-radius:10px;box-shadow:0 2px 0 rgba(29,43,64,.14)}
+  #scr-over .over-stats span{font-size:7px}
+  #scr-over .over-stats b{font-size:14px}
+  #scr-over .over-actions{margin-top:8px;gap:5px}
+  #scr-over .over-actions .btn{min-height:36px;padding:7px 12px;font-size:10px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+  #scr-over .over-actions .btn-primary{min-width:0}
+  #scr-over .over-menu{margin-top:4px}
+  #scr-over .over-menu .btn{padding:5px 12px;font-size:9px;min-height:30px;box-shadow:0 2px 0 rgba(29,43,64,.35)}
 }
 
 @media (max-width:380px){
